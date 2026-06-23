@@ -1,0 +1,31 @@
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Python Cache & Environment
+__pycache__/
+*.pyc
+backend/venv/
+.pytest_cache/
+.cache/
+
+# Local configuration & secrets
+.env
+backend/.env
+frontend/.env
+*.log
+
+# Diagnostic & Output media (large binaries)
+backend/outputs/*.png
+backend/outputs/*.jpg
+backend/outputs/*.jpeg
+backend/outputs/*.webp
+backend/logos/*.png
+backend/logos/*.jpg
+backend/logos/*.jpeg
+
+# User raw assets
+abhi/
+brain/
+.vite/
