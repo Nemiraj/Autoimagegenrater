@@ -1,0 +1,3587 @@
+{
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\settings.json": {
+    "mtime": 1782275488.599775,
+    "ast_hash": "7bf81dca0376bde3a32244b82bc7cbc0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\ai_image_gen_schema.sql": {
+    "mtime": 1781929614.3614063,
+    "ast_hash": "3228c9933baa08f01e0e1e7da399027f",
+    "semantic_hash": ""
+  },
+  "asset_loader.py": {
+    "mtime": 1782214920.8575995,
+    "ast_hash": "ddaad2f793b978da789534c8ccc4fca5",
+    "semantic_hash": ""
+  },
+  "database.py": {
+    "mtime": 1782288109.4178941,
+    "ast_hash": "24329137987982c6938811c68f3e4915",
+    "semantic_hash": ""
+  },
+  "generate_db_seed.py": {
+    "mtime": 1782210269.7217834,
+    "ast_hash": "d4a5bda55cc27d0be221cc9d1d675435",
+    "semantic_hash": ""
+  },
+  "main.py": {
+    "mtime": 1782293618.3107848,
+    "ast_hash": "b0f723a8e21409192699e53dbcf66542",
+    "semantic_hash": ""
+  },
+  "migrate_to_mongo.py": {
+    "mtime": 1782285580.4118226,
+    "ast_hash": "c2d6bc2e4b117b8add6811752eea332c",
+    "semantic_hash": ""
+  },
+  "orchestrator.py": {
+    "mtime": 1782288264.2282314,
+    "ast_hash": "5e90c3b0bad3d115bf01d5f61a457bd9",
+    "semantic_hash": ""
+  },
+  "prompt_builder.py": {
+    "mtime": 1781697570.3891292,
+    "ast_hash": "d4edd9ec2f7301d4014d083b03c3a82f",
+    "semantic_hash": ""
+  },
+  "services/brand_research.py": {
+    "mtime": 1782215768.2995918,
+    "ast_hash": "4bb130b2fdcc6f0cc1e16ded31912505",
+    "semantic_hash": ""
+  },
+  "services/image_merger.py": {
+    "mtime": 1782285234.0129645,
+    "ast_hash": "76efdc0f3e49c2787eebf4b85bc33ca7",
+    "semantic_hash": ""
+  },
+  "services/openai_service.py": {
+    "mtime": 1782189941.062719,
+    "ast_hash": "564ffdaaf5ee74ef1e6a082ca3639fa7",
+    "semantic_hash": ""
+  },
+  "services/template_analyzer.py": {
+    "mtime": 1782210206.761344,
+    "ast_hash": "4572cd3c6a7e3597c92debf8d1b06b94",
+    "semantic_hash": ""
+  },
+  "test_monthly_generator.py": {
+    "mtime": 1782287713.3560832,
+    "ast_hash": "78598b4e3b957288fc916d2241970f4a",
+    "semantic_hash": ""
+  },
+  "test_template_engine.py": {
+    "mtime": 1782207720.2229147,
+    "ast_hash": "ed4eb41f2c1f9833293876e63b717140",
+    "semantic_hash": ""
+  },
+  "worker.py": {
+    "mtime": 1782287413.8118453,
+    "ast_hash": "874ce2c6a2722322ada29a6db5453403",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\package.json": {
+    "mtime": 1782201760.645422,
+    "ast_hash": "b8255c36ac93c837c2969bfea15f1099",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\src\\App.jsx": {
+    "mtime": 1781775356.5334578,
+    "ast_hash": "7197582fa8054fb0a0d0eeade3e7bfee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\src\\components\\BrandAssetManager.jsx": {
+    "mtime": 1782291361.787932,
+    "ast_hash": "33e0e4524f899e85995e636edd1b3c44",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\src\\components\\Dashboard.jsx": {
+    "mtime": 1782288864.2942224,
+    "ast_hash": "6e7bedf6b0776ab7cec916f30b040810",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\src\\components\\ImageCard.jsx": {
+    "mtime": 1782288298.9025016,
+    "ast_hash": "e76b1247a9f315b9ded118747e4ee507",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\src\\main.jsx": {
+    "mtime": 1781601168.6031568,
+    "ast_hash": "54a301507dcdfccf4e5565754374b5dc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\vite.config.js": {
+    "mtime": 1781601158.7170959,
+    "ast_hash": "92f3c170c81175d8b808aa5518e6de5a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\generated_dealerships_seed.sql": {
+    "mtime": 1782128448.2484112,
+    "ast_hash": "e57d65f1a7af0e25f2cd620ef3d8ce6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\CLAUDE.md": {
+    "mtime": 1782275488.5956233,
+    "ast_hash": "817fe671013b35ae0bc9301dfe449a87",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\SKILL.md": {
+    "mtime": 1782275488.5950623,
+    "ast_hash": "7a8751b4a38b9c1d07710efbabf062a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\add-watch.md": {
+    "mtime": 1782275457.0233178,
+    "ast_hash": "d59d027fe449f06aa03905a01184e779",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\exports.md": {
+    "mtime": 1782275457.0233178,
+    "ast_hash": "9da2a2152e60a22f07f05fed5158f287",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\extraction-spec.md": {
+    "mtime": 1782275457.0233178,
+    "ast_hash": "2e620982acb506f557538cdcfb1ef6da",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\github-and-merge.md": {
+    "mtime": 1782275457.0233178,
+    "ast_hash": "cde13df085e4c492aeb7ba298a996d0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\hooks.md": {
+    "mtime": 1782275457.0233178,
+    "ast_hash": "3f545db6ce646650bb9de588f5512a27",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\query.md": {
+    "mtime": 1782275457.0263226,
+    "ast_hash": "0b329f30b63b0bd89282848575c86428",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\transcribe.md": {
+    "mtime": 1782275457.0263226,
+    "ast_hash": "67b6a5fa6c0974e18f60db9f8932fbd8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\.claude\\skills\\graphify\\references\\update.md": {
+    "mtime": 1782275457.0263226,
+    "ast_hash": "c698309979460d0f02ba616417844399",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\CLAUDE.md": {
+    "mtime": 1782275488.599775,
+    "ast_hash": "8a6643a420fdad6bfb583523bc6cef16",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\PROJECT_CLEANUP_REPORT.md": {
+    "mtime": 1782201834.09414,
+    "ast_hash": "500850ba67d8df23853b785668f95710",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\README.md": {
+    "mtime": 1781610364.3909492,
+    "ast_hash": "775b055fccbfe0e947b58db32a7af220",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1782285570.7109878,
+    "ast_hash": "9ffd92de2ddf1cb2b1d44bf611d83f2b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\frontend\\index.html": {
+    "mtime": 1781849886.1984196,
+    "ast_hash": "575511b50863b3730ff8602db5378d68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ashok-leyaland-accounts\\Hinduja\\logo-dark.png": {
+    "mtime": 1782102902.689013,
+    "ast_hash": "2f01c0f6909c239a23b20fb2ecadf040",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ashok-leyaland-accounts\\Hinduja\\logo-light.png": {
+    "mtime": 1782102902.7062643,
+    "ast_hash": "4fd0b4713760c0e0578c2f47ac4d067b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ashok-leyaland-accounts\\Hinduja\\template.png": {
+    "mtime": 1782102902.7294984,
+    "ast_hash": "44659460a565fbc864357284be733f05",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ashok-leyaland-accounts\\Hinduja\\template1.png": {
+    "mtime": 1782102902.7531662,
+    "ast_hash": "0c6051eb46980bd0d919b49ce8ab9e5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-banglore\\logo-dark.png": {
+    "mtime": 1782102902.7840748,
+    "ast_hash": "acf4624b3ad439c734000ec85e1f7354",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-banglore\\logo-light.png": {
+    "mtime": 1782102902.8003318,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-banglore\\template.png": {
+    "mtime": 1782102902.8240368,
+    "ast_hash": "8c30949437352869568d30e96e1dd4b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-banglore\\template1.png": {
+    "mtime": 1782102902.8388665,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-hubli\\logo-dark.png": {
+    "mtime": 1782102902.8742483,
+    "ast_hash": "acf4624b3ad439c734000ec85e1f7354",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-hubli\\logo-light.png": {
+    "mtime": 1782102902.8951037,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-hubli\\template.png": {
+    "mtime": 1782102902.9163368,
+    "ast_hash": "719c4f572656215485c80b25bd22a2bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-bellad-hubli\\template1.png": {
+    "mtime": 1782102902.9391682,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-lelamayi\\logo-dark.png": {
+    "mtime": 1782102902.9640357,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-lelamayi\\logo-light.png": {
+    "mtime": 1782102902.9887807,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-lelamayi\\template.png": {
+    "mtime": 1782102903.0060155,
+    "ast_hash": "7d994317c7964da27ce4418da75845c3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Athe-lelamayi\\template1.png": {
+    "mtime": 1782102903.0297022,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-Belagam\\logo-dark.png": {
+    "mtime": 1782102903.0534458,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-Belagam\\logo-light.png": {
+    "mtime": 1782102903.075594,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-Belagam\\template.png": {
+    "mtime": 1782102903.0916986,
+    "ast_hash": "079fe93888c47fe97a5d69af7051754e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-Belagam\\template1.png": {
+    "mtime": 1782102903.1163483,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mandya\\logo-dark.png": {
+    "mtime": 1782102903.1412265,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mandya\\logo-light.png": {
+    "mtime": 1782102903.1644342,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mandya\\template.png": {
+    "mtime": 1782102903.1793556,
+    "ast_hash": "5d415f4cb16e39243157ce499982b068",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mandya\\template1.png": {
+    "mtime": 1782102903.206141,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mysore\\logo-dark.png": {
+    "mtime": 1782102903.2296846,
+    "ast_hash": "5dcdd902448fcf7b1eae875d72b65457",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mysore\\logo-light.png": {
+    "mtime": 1782102903.250899,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mysore\\template.png": {
+    "mtime": 1782102903.2661777,
+    "ast_hash": "65059c4e4e425125b6f11ddc8b3986ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Ather-mysore\\template1.png": {
+    "mtime": 1782102903.2889662,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Bia-Ather\\logo-dark.png": {
+    "mtime": 1782102903.3138144,
+    "ast_hash": "c904447d1f7d6f95c2d1b79c29114c4b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Bia-Ather\\logo-light.png": {
+    "mtime": 1782102903.329628,
+    "ast_hash": "fa3875a7c95059e8f4694b633e7384af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Bia-Ather\\template.png": {
+    "mtime": 1782102903.3503487,
+    "ast_hash": "c3cd799d2453e4aadecc8ba823ca6d2b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Bia-Ather\\template1.png": {
+    "mtime": 1782102903.3740642,
+    "ast_hash": "4fdaf59e4ec63939495dee6be5c33de8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Kpr-Ather\\logo-dark.png": {
+    "mtime": 1782102903.400308,
+    "ast_hash": "b50cc4ecbd4d9989b634ba2f5716b09e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Kpr-Ather\\logo-white.png": {
+    "mtime": 1782102903.4189394,
+    "ast_hash": "837b0c23d5a68b76ffa6c5c6eaebce9b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Kpr-Ather\\template.png": {
+    "mtime": 1782102903.442775,
+    "ast_hash": "041f09e153a8acf00b3f8ae59361704c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Kpr-Ather\\template1.png": {
+    "mtime": 1782102903.4642582,
+    "ast_hash": "02844b40cc0195a89d7707d8bf06d0c3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Vela-Ather\\logo-dark.png": {
+    "mtime": 1782102903.488711,
+    "ast_hash": "713b615692eec1ee292d5643ec25c337",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Vela-Ather\\logo-white.png": {
+    "mtime": 1782102903.50636,
+    "ast_hash": "fa7a629c50d4a98a19648a5f322fdef7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Vela-Ather\\template.png": {
+    "mtime": 1782102903.5356476,
+    "ast_hash": "536ccee148a08fa57f6b0fda31e9c40a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Ather-accounts\\Vela-Ather\\template1.png": {
+    "mtime": 1782102903.5558712,
+    "ast_hash": "4fdaf59e4ec63939495dee6be5c33de8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-dark\\logo-dark.png": {
+    "mtime": 1782102905.2580903,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-dark\\logo-light.png": {
+    "mtime": 1782102905.279472,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-dark\\template.png": {
+    "mtime": 1782102905.30366,
+    "ast_hash": "0d1feb93bad758af5941b62a57ba4244",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-dark\\template1.png": {
+    "mtime": 1782102905.3239162,
+    "ast_hash": "8eacb9f1dc8e94a9e724c2322e85272b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-light\\logo-dark.png": {
+    "mtime": 1782102905.3501556,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-light\\logo-light.png": {
+    "mtime": 1782102905.368842,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-light\\template.png": {
+    "mtime": 1782102905.3897953,
+    "ast_hash": "669ed76353887e4e32ed6d7b5346610a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Bavaria-light\\template1.png": {
+    "mtime": 1782102905.410642,
+    "ast_hash": "21eb8458a04bc02d50929e80eeb9b769",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-dark\\logo-dark.png": {
+    "mtime": 1782102905.4321597,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-dark\\logo-light.png": {
+    "mtime": 1782102905.4558933,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-dark\\template.png": {
+    "mtime": 1782102905.4765828,
+    "ast_hash": "e7a07b748d5d09e80ea9049bde6e5820",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-dark\\template1.png": {
+    "mtime": 1782102905.4962943,
+    "ast_hash": "372d9e0d113ed9781c07be5b51b49cbf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-light\\logo-dark.png": {
+    "mtime": 1782102905.518391,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-light\\logo-light.png": {
+    "mtime": 1782102905.5387127,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-light\\template.png": {
+    "mtime": 1782102905.5634377,
+    "ast_hash": "32494f5938e21c3ee49ee24420b39c08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\BYD-accounts\\Landmark-light\\template1.png": {
+    "mtime": 1782102905.5818455,
+    "ast_hash": "d47524b3b201bea0faa4b09c54ea0769",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banashankari-bajaj\\logo-dark.png": {
+    "mtime": 1782102903.5829418,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banashankari-bajaj\\logo-light.png": {
+    "mtime": 1782102903.6063373,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banashankari-bajaj\\template.png": {
+    "mtime": 1782102903.6272933,
+    "ast_hash": "2846826b07fec4e0eefc40efbb450696",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banashankari-bajaj\\template1.png": {
+    "mtime": 1782102903.6506681,
+    "ast_hash": "bd3489fde737330fe574ef8586480dfd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banglore-bajaj\\logo-dark.png": {
+    "mtime": 1782102903.6739247,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banglore-bajaj\\logo-light.png": {
+    "mtime": 1782102903.6946623,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banglore-bajaj\\template.png": {
+    "mtime": 1782102903.7124734,
+    "ast_hash": "f9f7d8aba9c7ebc54071cc8412261957",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Banglore-bajaj\\template1.png": {
+    "mtime": 1782102903.7362728,
+    "ast_hash": "9713858271e046b84dea2a8fac8bd350",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Chamarajapura-bajaj\\logo-dark.png": {
+    "mtime": 1782102903.7630012,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Chamarajapura-bajaj\\logo-light.png": {
+    "mtime": 1782102903.7792442,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Chamarajapura-bajaj\\template.png": {
+    "mtime": 1782102903.8004448,
+    "ast_hash": "d8155db8ba750c4f501ffeb5259b91a3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Chamarajapura-bajaj\\template1.png": {
+    "mtime": 1782102903.8268428,
+    "ast_hash": "88f4549288d096aed6192680cd959042",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Gottigere-bajaj\\logo-dark.png": {
+    "mtime": 1782102903.8506625,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Gottigere-bajaj\\logo-light.png": {
+    "mtime": 1782102903.8697102,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Gottigere-bajaj\\template.png": {
+    "mtime": 1782102903.896147,
+    "ast_hash": "a2d1a495fa3bd4ba0b159821baf19722",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Gottigere-bajaj\\template1.png": {
+    "mtime": 1782102903.9169705,
+    "ast_hash": "179f334b8b135cba57e6f162932409e5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Jayanagar-bajaj\\logo-dark.png": {
+    "mtime": 1782102903.9387114,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Jayanagar-bajaj\\logo-light.png": {
+    "mtime": 1782102903.9649706,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Jayanagar-bajaj\\template.png": {
+    "mtime": 1782102903.9807184,
+    "ast_hash": "2063c6e64aa323a573cf2fb02ef67127",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Jayanagar-bajaj\\template1.png": {
+    "mtime": 1782102904.0060103,
+    "ast_hash": "e9325542b7e8abeff2e19f40c20c703e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Koramangala-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.0294392,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Koramangala-bajaj\\logo-light.png": {
+    "mtime": 1782102904.0506744,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Koramangala-bajaj\\template.png": {
+    "mtime": 1782102904.0769155,
+    "ast_hash": "965f19a1ab50f6f891e786ddd551a911",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Koramangala-bajaj\\template1.png": {
+    "mtime": 1782102904.0972428,
+    "ast_hash": "4fe0b059558bac9ac18f025734b773a1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Mysore-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.1240957,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Mysore-bajaj\\logo-light.png": {
+    "mtime": 1782102904.1397953,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Mysore-bajaj\\template.png": {
+    "mtime": 1782102904.162694,
+    "ast_hash": "7ca4f1d543abaa85c63940625cdde67f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Mysore-bajaj\\template1.png": {
+    "mtime": 1782102904.1874852,
+    "ast_hash": "fb2fe28b5628998526620baf8b7ac9ae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Rajajinagar-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.213317,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Rajajinagar-bajaj\\logo-light.png": {
+    "mtime": 1782102904.2348433,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Rajajinagar-bajaj\\template.png": {
+    "mtime": 1782102904.2560463,
+    "ast_hash": "6948b40cd5e78f7b834a44ee851dc337",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Rajajinagar-bajaj\\template1.png": {
+    "mtime": 1782102904.2768936,
+    "ast_hash": "9e91d4a5fad8a19268d28d3b2fa68ef9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Ramanagar-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.3061113,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Ramanagar-bajaj\\logo-light.png": {
+    "mtime": 1782102904.3294773,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Ramanagar-bajaj\\template.png": {
+    "mtime": 1782102904.3502078,
+    "ast_hash": "503c2b6e5a7b7d13d2d55f8bee6fa6eb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Ramanagar-bajaj\\template1.png": {
+    "mtime": 1782102904.3738463,
+    "ast_hash": "930bc76185d77403bd9a0bbf2d535cff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Shah-mobilility\\logo-dark.png": {
+    "mtime": 1782102904.4005606,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Shah-mobilility\\logo-light.png": {
+    "mtime": 1782102904.4242644,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Shah-mobilility\\template.png": {
+    "mtime": 1782102904.440004,
+    "ast_hash": "3a1c8fac4db31488507156888591d86a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Shah-mobilility\\template1.png": {
+    "mtime": 1782102904.4637172,
+    "ast_hash": "af0615e080523b50fa4f8bd3e0f47a17",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\T-Narasipura-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.4886649,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\T-Narasipura-bajaj\\logo-light.png": {
+    "mtime": 1782102904.5143836,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\T-Narasipura-bajaj\\template.png": {
+    "mtime": 1782102904.5387812,
+    "ast_hash": "4efadcb0954c9bcf376451bba9c06c05",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\T-Narasipura-bajaj\\template1.png": {
+    "mtime": 1782102904.5560274,
+    "ast_hash": "a46ef168349612678dab9d53b4e67f2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Utralli-bajaj\\logo-dark.png": {
+    "mtime": 1782102904.5839963,
+    "ast_hash": "143bd9f976f672c686949bd230a68fd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Utralli-bajaj\\logo-light.png": {
+    "mtime": 1782102904.600128,
+    "ast_hash": "66d3832c62860a25fd534b4212a08eb8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Utralli-bajaj\\template.png": {
+    "mtime": 1782102904.6296935,
+    "ast_hash": "e1cbaac27081875ceba477ae334ecda8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bajaj-accounts\\Utralli-bajaj\\template1.png": {
+    "mtime": 1782102904.650378,
+    "ast_hash": "ea590d8c35e6a227cbf0e91f35ffaeb0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigbikes-accounts\\Avanish-bigbike\\logo-dark.png": {
+    "mtime": 1782102904.6804852,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigbikes-accounts\\Avanish-bigbike\\logo-light.png": {
+    "mtime": 1782102904.7006338,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigbikes-accounts\\Avanish-bigbike\\template.png": {
+    "mtime": 1782102904.7239707,
+    "ast_hash": "a23e659b3dc9bf3a6627f42151aed2a8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigbikes-accounts\\Avanish-bigbike\\template1.png": {
+    "mtime": 1782102904.7427843,
+    "ast_hash": "73f7593f8c3578a78c7df2532092c169",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Belagavi\\logo-dark.png": {
+    "mtime": 1782102904.7767413,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Belagavi\\logo-light.png": {
+    "mtime": 1782102904.7898905,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Belagavi\\template.png": {
+    "mtime": 1782102904.8127546,
+    "ast_hash": "f58544d3f585dcd306681eb393b8cf52",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Belagavi\\template1.png": {
+    "mtime": 1782102904.8388164,
+    "ast_hash": "8bc7f54f676b868475abaed29b6937ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Leelamayi\\logo-dark.png": {
+    "mtime": 1782102904.869402,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Leelamayi\\logo-light.png": {
+    "mtime": 1782102904.8888745,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Leelamayi\\template.png": {
+    "mtime": 1782102904.9126391,
+    "ast_hash": "0ce6835d58c924d1fab62a05be7ae391",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Leelamayi\\template1.png": {
+    "mtime": 1782102904.9319072,
+    "ast_hash": "9333f9aa2abb7c1fae77ab07b954ad2f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Mysure\\logo-dark.png": {
+    "mtime": 1782102904.9577606,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Mysure\\logo-light.png": {
+    "mtime": 1782102904.9791791,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Mysure\\template.png": {
+    "mtime": 1782102905.0018208,
+    "ast_hash": "2492f86cf757986691dcf2166ddb0637",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Mysure\\template1.png": {
+    "mtime": 1782102905.0268,
+    "ast_hash": "eb2e21515c1ecbc5b32d8d08f954076d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Nellor\\logo-dark.png": {
+    "mtime": 1782102905.0519867,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Nellor\\logo-light.png": {
+    "mtime": 1782102905.069095,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Nellor\\template.png": {
+    "mtime": 1782102905.0907056,
+    "ast_hash": "7227f25cee31b8f3f8fc4a90104acf0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Nellor\\template1.png": {
+    "mtime": 1782102905.1125467,
+    "ast_hash": "d824badd71ed58b76c9db802c583d2d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Pune\\logo-dark.png": {
+    "mtime": 1782102905.1388047,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Pune\\logo-light.png": {
+    "mtime": 1782102905.1628532,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Pune\\template.png": {
+    "mtime": 1782102905.2104263,
+    "ast_hash": "f9716918e64c0211217acba98a12dab1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Bigwing-accounts\\Bigwing-Pune\\template1.png": {
+    "mtime": 1782102905.2318017,
+    "ast_hash": "a17d4b2bd887bbc2bf8b96978fb7d09b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Chetak-accounts\\Popular-chetak\\logo-dark.png": {
+    "mtime": 1782102905.6127675,
+    "ast_hash": "737391843cc5c5bd39fda42b668c86dd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Chetak-accounts\\Popular-chetak\\logo-white.png": {
+    "mtime": 1782102905.6304622,
+    "ast_hash": "1cb29454eecc7cc96432a94d3fba3ba0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Chetak-accounts\\Popular-chetak\\template.png": {
+    "mtime": 1782102905.6502185,
+    "ast_hash": "04e483c3bc78424b79d380183b2d0963",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Chetak-accounts\\Popular-chetak\\template1.png": {
+    "mtime": 1782102905.6738925,
+    "ast_hash": "2a9c69f93c816bd968d223d878c94041",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Aras-citroen\\logo-dark.png": {
+    "mtime": 1782102905.702971,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Aras-citroen\\logo-light.png": {
+    "mtime": 1782102905.7190554,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Aras-citroen\\template.png": {
+    "mtime": 1782102905.7399483,
+    "ast_hash": "db1276bdf953b3298df94f50851de51f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Aras-citroen\\template1.png": {
+    "mtime": 1782102905.7636485,
+    "ast_hash": "e73890582ff0c7dcd227864439d78cce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Landmark-citroen\\logo-dark.png": {
+    "mtime": 1782102905.7886126,
+    "ast_hash": "23324ef89449676475a3fc0d06ca72ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Landmark-citroen\\logo-light.png": {
+    "mtime": 1782102905.8123734,
+    "ast_hash": "ce311c71ea3c26d60875715478ca3b3f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Landmark-citroen\\template.png": {
+    "mtime": 1782102905.8291042,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Citroen-accounts\\Landmark-citroen\\template1.png": {
+    "mtime": 1782102905.851413,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Banjara\\logo-dark.png": {
+    "mtime": 1782102905.8834248,
+    "ast_hash": "cb8ea37cc59a4a1e47a9fab7e7fa4daf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Banjara\\logo-light.png": {
+    "mtime": 1782102905.906066,
+    "ast_hash": "acb59293cfe5d683acacb497b404c975",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Banjara\\template.png": {
+    "mtime": 1782102905.9270103,
+    "ast_hash": "203978735938ce81527dc2dc68211491",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Banjara\\template1.png": {
+    "mtime": 1782102905.9502556,
+    "ast_hash": "40c2b71c90f942f83f92621868e3a85e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Marina\\logo-dark.png": {
+    "mtime": 1782102905.9739947,
+    "ast_hash": "c909e73f19c9c03cb94c9dd7f55448cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Marina\\logo-light.png": {
+    "mtime": 1782102905.9975426,
+    "ast_hash": "fb5b04799f8c2dd4e39bc60e2eedf17e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Marina\\template.png": {
+    "mtime": 1782102906.0125532,
+    "ast_hash": "f45d249182f9d389e0f821076f7b5fb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Harlydavidson-accounts\\Marina\\template1.png": {
+    "mtime": 1782102906.0389123,
+    "ast_hash": "36fe61a6539d211c2aa0584447cef94f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Advaith-honda\\logo-dark.png": {
+    "mtime": 1782102906.0676498,
+    "ast_hash": "3bb43bc034c5f3adc88a32b4d41dcbe7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Advaith-honda\\logo-light.png": {
+    "mtime": 1782102906.089603,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Advaith-honda\\template.png": {
+    "mtime": 1782102906.1123633,
+    "ast_hash": "e0101d6646fc95670154c56d0e0ed801",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Advaith-honda\\template1.png": {
+    "mtime": 1782102906.1321127,
+    "ast_hash": "3c1c1996b3aff4191a005ed59dbf5bc7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Goa-rajee-honda\\logo-dark.png": {
+    "mtime": 1782102906.157874,
+    "ast_hash": "6c25738bcc2e870591b2f58a56ff2a41",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Goa-rajee-honda\\logo-light.png": {
+    "mtime": 1782102906.179376,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Goa-rajee-honda\\template.png": {
+    "mtime": 1782102906.2011292,
+    "ast_hash": "ea8791377283a67f3d60a5eceda884e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Goa-rajee-honda\\template1.png": {
+    "mtime": 1782102906.2271369,
+    "ast_hash": "8efe89f5d7284702365425b03a1a6265",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Heritage-honda\\logo-dark.png": {
+    "mtime": 1782102906.2504406,
+    "ast_hash": "3bb43bc034c5f3adc88a32b4d41dcbe7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Heritage-honda\\logo-light.png": {
+    "mtime": 1782102906.2645662,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Heritage-honda\\template.png": {
+    "mtime": 1782102906.2909367,
+    "ast_hash": "f8273c4bd44e80d46db48450e54ec7b3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Heritage-honda\\template1.png": {
+    "mtime": 1782102906.3127737,
+    "ast_hash": "736a612f5a013817afc1c8710027117b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Landmark\\logo-dark.png": {
+    "mtime": 1782102906.3387084,
+    "ast_hash": "2237fefec80b68ad79f73e926dd59316",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Landmark\\logo-light.png": {
+    "mtime": 1782102906.3645701,
+    "ast_hash": "21f28b8ed0b3536614d30c1bf64ba44d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Landmark\\template.png": {
+    "mtime": 1782102906.3793516,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Landmark\\template1.png": {
+    "mtime": 1782102906.402028,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Nideesh-honda\\logo-dark.png": {
+    "mtime": 1782102906.4294157,
+    "ast_hash": "6c25738bcc2e870591b2f58a56ff2a41",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Nideesh-honda\\logo-light.png": {
+    "mtime": 1782102906.4501362,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Nideesh-honda\\template.png": {
+    "mtime": 1782102906.4714394,
+    "ast_hash": "edbd219a1a674df8bba63026afa5ceee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Nideesh-honda\\template1.png": {
+    "mtime": 1782102906.4890032,
+    "ast_hash": "738515149b03fc02dbc42d5972028b21",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Palace-honda\\logo-dark.png": {
+    "mtime": 1782102906.515316,
+    "ast_hash": "3bb43bc034c5f3adc88a32b4d41dcbe7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Palace-honda\\logo-light.png": {
+    "mtime": 1782102906.5352583,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Palace-honda\\template.png": {
+    "mtime": 1782102906.5560672,
+    "ast_hash": "54de52b7c498fece3fbbeafb21c6c465",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Palace-honda\\template1.png": {
+    "mtime": 1782102906.5790763,
+    "ast_hash": "07861ac52db5476719e0875cda21e343",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Sri-shidisha\\logo-dark.png": {
+    "mtime": 1782102906.6057608,
+    "ast_hash": "6c25738bcc2e870591b2f58a56ff2a41",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Sri-shidisha\\logo-light.png": {
+    "mtime": 1782102906.6265838,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Sri-shidisha\\template.png": {
+    "mtime": 1782102906.6463213,
+    "ast_hash": "6e577d75d6e784d716e18d5c220364d5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Sri-shidisha\\template1.png": {
+    "mtime": 1782102906.6649427,
+    "ast_hash": "1f57fbae4eb050dcd58361ea84053f4c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Vaishnavi-honda\\logo-dark.png": {
+    "mtime": 1782102906.6952972,
+    "ast_hash": "3bb43bc034c5f3adc88a32b4d41dcbe7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Vaishnavi-honda\\logo-light.png": {
+    "mtime": 1782102906.7122185,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Vaishnavi-honda\\template.png": {
+    "mtime": 1782102906.7386703,
+    "ast_hash": "ba59ca3b2e9ca0318915a4813ed87ff7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Vaishnavi-honda\\template1.png": {
+    "mtime": 1782102906.7617311,
+    "ast_hash": "76a69b27075d43c4a22d67a704398696",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Yash-honda\\logo-dark.png": {
+    "mtime": 1782102906.7839887,
+    "ast_hash": "d27c2e4f620c44e26e72912177f90895",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Yash-honda\\logo-light.png": {
+    "mtime": 1782102906.8056846,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Yash-honda\\template.png": {
+    "mtime": 1782102906.829101,
+    "ast_hash": "e6cf51d87ecda812f0fe3c1519af2c1f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondabike-accounts\\Yash-honda\\template1.png": {
+    "mtime": 1782102906.85039,
+    "ast_hash": "d93b25d1a25ca3e672ef99b47d55669f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-chennai\\logo-dark.png": {
+    "mtime": 1782102906.8794138,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-chennai\\logo-light.png": {
+    "mtime": 1782102906.9021163,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-chennai\\template.png": {
+    "mtime": 1782102906.9238844,
+    "ast_hash": "85136e48136dced9258a901be651f8ae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-chennai\\template1.png": {
+    "mtime": 1782102906.9430196,
+    "ast_hash": "64ad66408148bb05c07c585fc705d541",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-coimbatore\\logo-dark.png": {
+    "mtime": 1782102906.965387,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-coimbatore\\logo-light.png": {
+    "mtime": 1782102906.9902608,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-coimbatore\\template.png": {
+    "mtime": 1782102907.014825,
+    "ast_hash": "3e6f8024f07ce01dcb2de591f26be0cf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-coimbatore\\template1.png": {
+    "mtime": 1782102907.0291822,
+    "ast_hash": "3bf361e401232a001fa64b5783602d81",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-erode\\logo-dark.png": {
+    "mtime": 1782102907.062521,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-erode\\logo-light.png": {
+    "mtime": 1782102907.0792952,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-erode\\template.png": {
+    "mtime": 1782102907.1057806,
+    "ast_hash": "e4827de886e98d702972ddb672df8b1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-erode\\template1.png": {
+    "mtime": 1782102907.126585,
+    "ast_hash": "6a9bab54be6341973f6d78d9f46bd873",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-hydrabad\\logo-dark.png": {
+    "mtime": 1782102907.1503417,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-hydrabad\\logo-light.png": {
+    "mtime": 1782102907.1737185,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-hydrabad\\template.png": {
+    "mtime": 1782102907.1884398,
+    "ast_hash": "48afe3a4ffc63a87b46c919b30b14bc4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-hydrabad\\template1.png": {
+    "mtime": 1782102907.2144437,
+    "ast_hash": "36f25b0420d734732261bf24af85dd29",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-madurai\\logo-dark.png": {
+    "mtime": 1782102907.241835,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-madurai\\logo-light.png": {
+    "mtime": 1782102907.2656076,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-madurai\\template.png": {
+    "mtime": 1782102907.2884502,
+    "ast_hash": "38263a8725f116f118e7c1795c8669db",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-madurai\\template1.png": {
+    "mtime": 1782102907.3057816,
+    "ast_hash": "23e80f3d9c16a88a9e1cb1e2512eeabe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-salem\\logo-dark.png": {
+    "mtime": 1782102907.3340788,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-salem\\logo-light.png": {
+    "mtime": 1782102907.354847,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-salem\\template.png": {
+    "mtime": 1782102907.3738127,
+    "ast_hash": "27f6b7aefc38bc8975a16bbb90460e68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-salem\\template1.png": {
+    "mtime": 1782102907.3925705,
+    "ast_hash": "2bb0a7a4a84b85579a768ce2dea176e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-tirupur\\logo-dark.png": {
+    "mtime": 1782102907.424729,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-tirupur\\logo-light.png": {
+    "mtime": 1782102907.4403634,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-tirupur\\template.png": {
+    "mtime": 1782102907.4659996,
+    "ast_hash": "5c015e02535d1c1b63e2b8e8e14156ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-tirupur\\template1.png": {
+    "mtime": 1782102907.488273,
+    "ast_hash": "688cc943b00fcacf810d396347648a58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vijayawada\\logo-dark.png": {
+    "mtime": 1782102907.5171485,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vijayawada\\logo-light.png": {
+    "mtime": 1782102907.5360365,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vijayawada\\template.png": {
+    "mtime": 1782102907.5557203,
+    "ast_hash": "087871fbf38b4fb20eff6df9d64b0dfa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vijayawada\\template1.png": {
+    "mtime": 1782102907.5790892,
+    "ast_hash": "448b2b35e2fc9a8ac15988e7c253b071",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vizag\\logo-dark.png": {
+    "mtime": 1782102907.6059587,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vizag\\logo-light.png": {
+    "mtime": 1782102907.6267197,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vizag\\template.png": {
+    "mtime": 1782102907.65015,
+    "ast_hash": "6f7f25daa98ddac707e8ee505dcf6420",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hondacar-accounts\\Sundaram-vizag\\template1.png": {
+    "mtime": 1782102907.6667676,
+    "ast_hash": "7db0f0b4ed32493b6d96957e35f3d746",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kj-Hyundai\\logo-dark.png": {
+    "mtime": 1782102907.6997218,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kj-Hyundai\\logo-light.png": {
+    "mtime": 1782102907.7169497,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kj-Hyundai\\template.png": {
+    "mtime": 1782102907.7422357,
+    "ast_hash": "b6417229723d5abd983622ccd744cb2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kj-Hyundai\\template1.png": {
+    "mtime": 1782102907.7658901,
+    "ast_hash": "d3e7f2de49056862daf9bb85cb2bf6c5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kpr-Hyundai\\logo-dark.png": {
+    "mtime": 1782102907.789913,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kpr-Hyundai\\logo-light.png": {
+    "mtime": 1782102907.8126018,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kpr-Hyundai\\template.png": {
+    "mtime": 1782102907.829538,
+    "ast_hash": "d79af6978919f515b879810875ff5825",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Kpr-Hyundai\\template1.png": {
+    "mtime": 1782102907.855824,
+    "ast_hash": "fe24626b8c76b5b8f4b22b49f9d55a72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Narayana\\logo-dark.png": {
+    "mtime": 1782102907.8850546,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Narayana\\logo-light.png": {
+    "mtime": 1782102907.9056518,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Narayana\\template.png": {
+    "mtime": 1782102907.9293494,
+    "ast_hash": "432cb55d837261aa7f1dfddea6da8131",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Narayana\\template1.png": {
+    "mtime": 1782102907.9499407,
+    "ast_hash": "c488734852e0b028438abe390630e47b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Raam-Hyundai\\logo-dark.png": {
+    "mtime": 1782102907.9801612,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Raam-Hyundai\\logo-light.png": {
+    "mtime": 1782102908.005962,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Raam-Hyundai\\template.png": {
+    "mtime": 1782102908.0662243,
+    "ast_hash": "ffd9f3d0f19bb85110f98daf0a069c15",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Raam-Hyundai\\template1.png": {
+    "mtime": 1782102908.0870929,
+    "ast_hash": "e75a888c67c2e6a70b0dbbf4484fc8a6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Rahul-Hyundai\\logo-dark.png": {
+    "mtime": 1782102908.1124043,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Rahul-Hyundai\\logo-light.png": {
+    "mtime": 1782102908.1291943,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Rahul-Hyundai\\template.png": {
+    "mtime": 1782102908.1552906,
+    "ast_hash": "2203f885c6b00f2cc209676fbb55f4e0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Rahul-Hyundai\\template1.png": {
+    "mtime": 1782102908.1766777,
+    "ast_hash": "7bac1fe27691da37fce592f00bc585c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Shas-Hyundai\\logo-dark.png": {
+    "mtime": 1782102908.1999168,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Shas-Hyundai\\logo-light.png": {
+    "mtime": 1782102908.2195203,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Shas-Hyundai\\template.png": {
+    "mtime": 1782102908.2418747,
+    "ast_hash": "e2216db6bb046cc999395a190415082c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Hyundai-accounts\\Shas-Hyundai\\template1.png": {
+    "mtime": 1782102908.2625327,
+    "ast_hash": "bbaf09108f7234c0963cd98e352b37f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\landmark\\logo-dark.png": {
+    "mtime": 1782102908.2930825,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\landmark\\logo-light.png": {
+    "mtime": 1782102908.314408,
+    "ast_hash": "61368735bd370990f161d12b0a5bb6d9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\landmark\\template.png": {
+    "mtime": 1782102908.3301637,
+    "ast_hash": "00c72cf0b107908d37559a0391cff232",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\landmark\\template1.png": {
+    "mtime": 1782102908.3555973,
+    "ast_hash": "5a39d858f811c0b644b044d27f3b7b3a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\vtk\\logo-dark.png": {
+    "mtime": 1782102908.378964,
+    "ast_hash": "e43d4fcb4dbeeca27f5dd4c089ac87bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\vtk\\logo-light.png": {
+    "mtime": 1782102908.4000852,
+    "ast_hash": "be8de7ec0f4231b0550aa7c35a7d37c0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\vtk\\template.png": {
+    "mtime": 1782102908.4239297,
+    "ast_hash": "21ec2c37eee1e5e3a49203e3d7378c6b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Jeep-accounts\\vtk\\template1.png": {
+    "mtime": 1782102908.4411485,
+    "ast_hash": "c08f721597c184f9d04c044b31b4f440",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Autobhan-kia\\logo-dark.png": {
+    "mtime": 1782102908.473786,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Autobhan-kia\\logo-light.png": {
+    "mtime": 1782102908.48854,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Autobhan-kia\\template.png": {
+    "mtime": 1782102908.5148153,
+    "ast_hash": "fc0367f76953490bffc03e8310698876",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Autobhan-kia\\template1.png": {
+    "mtime": 1782102908.5384765,
+    "ast_hash": "56a1b327ea90808e537f3ffd51f247f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Car-kia\\logo-dark.png": {
+    "mtime": 1782102908.562589,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Car-kia\\logo-light.png": {
+    "mtime": 1782102908.5843258,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Car-kia\\template.png": {
+    "mtime": 1782102908.6054282,
+    "ast_hash": "8c1a2b564cb2e6578e6667181ca42259",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Car-kia\\template1.png": {
+    "mtime": 1782102908.6260893,
+    "ast_hash": "5fbb9dcc027e2a208b5f3157c01f8538",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Jsp-kia\\logo-dark.png": {
+    "mtime": 1782102908.6497302,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Jsp-kia\\logo-light.png": {
+    "mtime": 1782102908.673837,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Jsp-kia\\template.png": {
+    "mtime": 1782102908.6961184,
+    "ast_hash": "52b27b94dc7e2c1608e7720eaf6d48c0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Jsp-kia\\template1.png": {
+    "mtime": 1782102908.7122002,
+    "ast_hash": "a6a7391cf38a60614ed5533d3032b73a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Landmark-kia\\logo-dark.png": {
+    "mtime": 1782102908.741927,
+    "ast_hash": "23324ef89449676475a3fc0d06ca72ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Landmark-kia\\logo-light.png": {
+    "mtime": 1782102908.7670374,
+    "ast_hash": "ce311c71ea3c26d60875715478ca3b3f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Landmark-kia\\template.png": {
+    "mtime": 1782102908.7893999,
+    "ast_hash": "4b5d92fd5c29e61e9a63cc1439c88a3a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Landmark-kia\\template1.png": {
+    "mtime": 1782102908.8099706,
+    "ast_hash": "74b14e6974f17da90a8ba206a5cd178d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Mgb-kia\\logo-dark.png": {
+    "mtime": 1782102908.831685,
+    "ast_hash": "04cc1605c86d2430e5d46cb21e360b88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Mgb-kia\\logo-light.png": {
+    "mtime": 1782102908.8558557,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Mgb-kia\\template.png": {
+    "mtime": 1782102908.8789995,
+    "ast_hash": "50f6886708041a81fac1a9416f5a2baf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Kia-accounts\\Mgb-kia\\template1.png": {
+    "mtime": 1782102908.9001007,
+    "ast_hash": "593ebb52cc9505faef9cd5a3b0501b6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-landmark-mumbai\\logo-dark.png": {
+    "mtime": 1782102909.834386,
+    "ast_hash": "23324ef89449676475a3fc0d06ca72ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-landmark-mumbai\\logo-light.png": {
+    "mtime": 1782102909.8555791,
+    "ast_hash": "ce311c71ea3c26d60875715478ca3b3f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-landmark-mumbai\\template.png": {
+    "mtime": 1782102909.8813784,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-landmark-mumbai\\template1.png": {
+    "mtime": 1782102909.9072511,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-mysore\\logo-dark.png": {
+    "mtime": 1782102909.929716,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-mysore\\logo-light.png": {
+    "mtime": 1782102909.9499052,
+    "ast_hash": "b097b21fb292239d74a5eb1d367b19bb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-mysore\\template.png": {
+    "mtime": 1782102909.973799,
+    "ast_hash": "7e97fd1dac62467313d915aa32f3bac2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\MG-accounts\\Mg-mysore\\template1.png": {
+    "mtime": 1782102909.9921708,
+    "ast_hash": "53208fa197a212607c5f47b82d407719",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Car-Banglore\\logo-dark.png": {
+    "mtime": 1782102908.9313066,
+    "ast_hash": "59d6c020a2f56da2a66f4cd4ae2f5fde",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Car-Banglore\\logo-light.png": {
+    "mtime": 1782102908.9498513,
+    "ast_hash": "d400ac0797aa335dc14a0959be92376e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Car-Banglore\\template.png": {
+    "mtime": 1782102908.9739928,
+    "ast_hash": "af80077067c161fa07fe7d809dd0efeb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Car-Banglore\\template1.png": {
+    "mtime": 1782102908.995115,
+    "ast_hash": "54e6093e422322e999e913965377406a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Mysure\\logo-dark.png": {
+    "mtime": 1782102909.019918,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Mysure\\logo-light.png": {
+    "mtime": 1782102909.0383966,
+    "ast_hash": "eeedfc09634579a0b1cd576871725fe9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Mysure\\template.png": {
+    "mtime": 1782102909.0620904,
+    "ast_hash": "105277843b76b4e1fcb0d0f29e91c5a8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Ananth-Mysure\\template1.png": {
+    "mtime": 1782102909.0837522,
+    "ast_hash": "1de6ee3eedf775032e157ebd7ed60360",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Honnasiri\\logo-dark.png": {
+    "mtime": 1782102909.105715,
+    "ast_hash": "8e64c6edecf51d7c7bfd92fb0858327d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Honnasiri\\logo-light.png": {
+    "mtime": 1782102909.1288366,
+    "ast_hash": "2c794b57aede2d35e21dd36f1cbee662",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Honnasiri\\template.png": {
+    "mtime": 1782102909.1483667,
+    "ast_hash": "f7bff87a4ad8323291f6ff06bf05a0d5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Honnasiri\\template1.png": {
+    "mtime": 1782102909.1700883,
+    "ast_hash": "f8dffde278237f96eb475bc82a28e714",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Mgb-mahindra\\logo-dark.png": {
+    "mtime": 1782102909.1883454,
+    "ast_hash": "760965f4b0f0d6bbe55b31c6dd19e506",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Mgb-mahindra\\logo-light.png": {
+    "mtime": 1782102909.2123501,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Mgb-mahindra\\template.png": {
+    "mtime": 1782102909.2330344,
+    "ast_hash": "7dd477ad1c81bb92e29be2427e41bd31",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Mgb-mahindra\\template1.png": {
+    "mtime": 1782102909.255387,
+    "ast_hash": "cdc6c9accbba5bf2d6190a7606cdc487",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Payyoli\\logo-dark.png": {
+    "mtime": 1782102909.283085,
+    "ast_hash": "8421309cdc336259ea0d1f337ae0c035",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Payyoli\\logo-light.png": {
+    "mtime": 1782102909.30034,
+    "ast_hash": "f83eadc52e6da1648eb7939176cba07b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Payyoli\\template.png": {
+    "mtime": 1782102909.3236742,
+    "ast_hash": "7a268f677a490fbb7796cf27505eb2fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Payyoli\\template1.png": {
+    "mtime": 1782102909.3440826,
+    "ast_hash": "faeaec18f1695a7e48b6a4d02c7e0688",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Shah\\logo-dark.png": {
+    "mtime": 1782102909.3705535,
+    "ast_hash": "2c794b57aede2d35e21dd36f1cbee662",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Shah\\logo-light.png": {
+    "mtime": 1782102909.3915856,
+    "ast_hash": "f83eadc52e6da1648eb7939176cba07b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Shah\\template.png": {
+    "mtime": 1782102909.412359,
+    "ast_hash": "38fc3c78ab5b14172e1daf94a536a67d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Mahindra-accounts\\Shah\\template1.png": {
+    "mtime": 1782102909.4342997,
+    "ast_hash": "25eeae2a10c88a9c6fbce8813a1a8006",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Apple-suzuki\\logo-dark.png": {
+    "mtime": 1782102909.4621208,
+    "ast_hash": "12c928e867fa87ae63bc7452958d0038",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Apple-suzuki\\logo-light.png": {
+    "mtime": 1782102909.4845712,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Apple-suzuki\\template.png": {
+    "mtime": 1782102909.5057006,
+    "ast_hash": "55e0f4c4ca794a6b2328b2a26f26a0c7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Apple-suzuki\\template1.png": {
+    "mtime": 1782102909.5291953,
+    "ast_hash": "a7c2eeca133f0176bfebf0174ae13d37",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-Maruti\\logo-dark.png": {
+    "mtime": 1782102909.5556111,
+    "ast_hash": "2eeca3f5fa47ab3f1ac1d68adc96b6f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-Maruti\\logo-light.png": {
+    "mtime": 1782102909.5765045,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-Maruti\\template.png": {
+    "mtime": 1782102909.5921729,
+    "ast_hash": "0b7a10c2c605b6c25120071e374f6c11",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-Maruti\\template1.png": {
+    "mtime": 1782102909.6136448,
+    "ast_hash": "c327208e5e3281ae9aa4cdf74c2b3f03",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-suzuki\\logo-dark.png": {
+    "mtime": 1782102909.6394005,
+    "ast_hash": "12c928e867fa87ae63bc7452958d0038",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-suzuki\\logo-light.png": {
+    "mtime": 1782102909.6623309,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-suzuki\\template.png": {
+    "mtime": 1782102909.6882708,
+    "ast_hash": "b20c98ddffc484e73ffc51ebf42026ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Avanish-suzuki\\template1.png": {
+    "mtime": 1782102909.7121544,
+    "ast_hash": "272a065c104477e4198ca4e60505e409",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Phoenix-suzuki\\logo-dark.png": {
+    "mtime": 1782102909.73608,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Phoenix-suzuki\\logo-light.png": {
+    "mtime": 1782102909.755868,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Phoenix-suzuki\\template.png": {
+    "mtime": 1782102909.7792573,
+    "ast_hash": "b733462a4709bcd5628909fbc9e9d79a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Maruti-Suzuki-accounts\\Phoenix-suzuki\\template1.png": {
+    "mtime": 1782102909.8055787,
+    "ast_hash": "dfc06985a8326c9f33f1a4f8264c7ed9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Etco-nissan\\logo-dark.png": {
+    "mtime": 1782102910.0255866,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Etco-nissan\\logo-light.png": {
+    "mtime": 1782102910.0386033,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Etco-nissan\\template.png": {
+    "mtime": 1782102910.0678716,
+    "ast_hash": "eba22d836e4014266b71aa2a4c4a7305",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Etco-nissan\\template1.png": {
+    "mtime": 1782102910.0880823,
+    "ast_hash": "21cc678be96fb4a68a0c5e12c1fe3785",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Lakshmi-nissan-hyb\\logo-dark.png": {
+    "mtime": 1782102910.2057555,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Lakshmi-nissan-hyb\\logo-light.png": {
+    "mtime": 1782102910.229172,
+    "ast_hash": "6ee8385a311ea92836b0ed6ba78b9bf0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Lakshmi-nissan-hyb\\template.png": {
+    "mtime": 1782102910.2496946,
+    "ast_hash": "4815acf1787539eec1f7132c836a0f6e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\Lakshmi-nissan-hyb\\template1.png": {
+    "mtime": 1782102910.2736201,
+    "ast_hash": "1d895867349338297a725862142e0bd3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\lakshmi-nissan-chn\\logo-dark.png": {
+    "mtime": 1782102910.112123,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\lakshmi-nissan-chn\\logo-light.png": {
+    "mtime": 1782102910.1328263,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\lakshmi-nissan-chn\\template.png": {
+    "mtime": 1782102910.155622,
+    "ast_hash": "deabc9883f08ae47a637490c4ecf3ab8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\lakshmi-nissan-chn\\template1.png": {
+    "mtime": 1782102910.180341,
+    "ast_hash": "de8ef783f4bd2e256b9253dba9b0ec0f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\platinum-nissan\\logo-dark.png": {
+    "mtime": 1782102910.2999685,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\platinum-nissan\\logo-light.png": {
+    "mtime": 1782102910.317763,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\platinum-nissan\\template.png": {
+    "mtime": 1782102910.340158,
+    "ast_hash": "464087e4b79713ce6a6a172bd6f407ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Nissan-accounts\\platinum-nissan\\template1.png": {
+    "mtime": 1782102910.3645191,
+    "ast_hash": "a7e2fc0e6b473d995be7ddde93cdfbb3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Avanish-piaggio\\logo-dark.png": {
+    "mtime": 1782102910.3904674,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Avanish-piaggio\\logo-light.png": {
+    "mtime": 1782102910.4123075,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Avanish-piaggio\\template.png": {
+    "mtime": 1782102910.4359927,
+    "ast_hash": "b8bab25ddeccb2d607bc90df5e3a7bdc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Avanish-piaggio\\template1.png": {
+    "mtime": 1782102910.4558353,
+    "ast_hash": "3ebc25e4d188db9107ee99ad3e090f51",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Sumukha-piaggio\\logo-dark.png": {
+    "mtime": 1782102910.4808464,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Sumukha-piaggio\\logo-light.png": {
+    "mtime": 1782102910.505788,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Sumukha-piaggio\\template.png": {
+    "mtime": 1782102910.5265708,
+    "ast_hash": "b6685dbbdc8e97d5db6deaaf9122729e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Piaggio-accounts\\Sumukha-piaggio\\template1.png": {
+    "mtime": 1782102910.548531,
+    "ast_hash": "cc6047b8ca38595020097b9f9163c923",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Shreya-renault\\logo-dark.png": {
+    "mtime": 1782102910.6622455,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Shreya-renault\\logo-light.png": {
+    "mtime": 1782102910.6821067,
+    "ast_hash": "fef0ba1c0666c1861d76ecc57f082748",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Shreya-renault\\template.png": {
+    "mtime": 1782102910.705484,
+    "ast_hash": "f0e5ec995be6dbdc67c37ca706245f07",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Shreya-renault\\template1.png": {
+    "mtime": 1782102910.7289233,
+    "ast_hash": "a4c75798b1c79f022721a618dc2bb443",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Vidhatri-renault\\logo-dark.png": {
+    "mtime": 1782102910.7507558,
+    "ast_hash": "8ebd8ebf5d3b4fa27c47017a4246649a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Vidhatri-renault\\logo-light.png": {
+    "mtime": 1782102910.7735314,
+    "ast_hash": "fef0ba1c0666c1861d76ecc57f082748",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Vidhatri-renault\\template.png": {
+    "mtime": 1782102910.7931755,
+    "ast_hash": "a64146fa1601a0a2f3e70c287b3a71df",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\Vidhatri-renault\\template1.png": {
+    "mtime": 1782102910.814636,
+    "ast_hash": "f17849a700458d911b2ce7829145aa53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\landmark-renault\\logo-dark.png": {
+    "mtime": 1782102910.5762744,
+    "ast_hash": "c1968d977b1fdbc67ee4e899efa8e00f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\landmark-renault\\logo-light.png": {
+    "mtime": 1782102910.5914059,
+    "ast_hash": "fef0ba1c0666c1861d76ecc57f082748",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\landmark-renault\\template.png": {
+    "mtime": 1782102910.6176958,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Renault-accounts\\landmark-renault\\template1.png": {
+    "mtime": 1782102910.6399767,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Acclaim-motors\\logo-dark.png": {
+    "mtime": 1782102910.9385421,
+    "ast_hash": "6813a6bdb632c2df0ff59e92ec026fe3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Acclaim-motors\\logo-light.png": {
+    "mtime": 1782102910.9578416,
+    "ast_hash": "65909aeb488790d83ec50ba45f685e8f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Acclaim-motors\\template.png": {
+    "mtime": 1782102910.9786592,
+    "ast_hash": "11069604131b97cf56d13780ce4e17ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Acclaim-motors\\template1.png": {
+    "mtime": 1782102910.9998622,
+    "ast_hash": "7e27dbb4651120ab49dbf34bf7cf5149",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Armour-royalenfield\\logo-dark.png": {
+    "mtime": 1782102911.031519,
+    "ast_hash": "fca5613a2eb84ad127a76bf713045d89",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Armour-royalenfield\\logo-light.png": {
+    "mtime": 1782102911.053245,
+    "ast_hash": "8a11ea9784806cbe50042102ee88b7b0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Armour-royalenfield\\template.png": {
+    "mtime": 1782102911.0733552,
+    "ast_hash": "75c8b724727406d5b4c3b5ee7bee8ba4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Armour-royalenfield\\template1.png": {
+    "mtime": 1782102911.0952175,
+    "ast_hash": "c8ca4bd5dc75d7fd59b7a0c8acdbb044",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Kumar-royalenfield\\logo-dark.png": {
+    "mtime": 1782102911.1233296,
+    "ast_hash": "94bcac254cea405f4cadfee9e33fb022",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Kumar-royalenfield\\logo-light.png": {
+    "mtime": 1782102911.1440008,
+    "ast_hash": "a931af3b81f15bfdc27d03a1335185ec",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Kumar-royalenfield\\template.png": {
+    "mtime": 1782102911.1642303,
+    "ast_hash": "db983012825fca904ba734cd8a6f5b5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\Kumar-royalenfield\\template1.png": {
+    "mtime": 1782102911.1801853,
+    "ast_hash": "eac677357da29686fd04f9d5fdc73f04",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\aadithmotors-royalenfield\\logo-dark.png": {
+    "mtime": 1782102910.8465033,
+    "ast_hash": "aab8f209bc0423571db50e9944c6e945",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\aadithmotors-royalenfield\\logo-light.png": {
+    "mtime": 1782102910.868829,
+    "ast_hash": "6f122a10941454368a71b6ad19739860",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\aadithmotors-royalenfield\\template.png": {
+    "mtime": 1782102910.8885665,
+    "ast_hash": "cb8dbd0ea843917d008a490916eee442",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Royanenfield-accounts\\aadithmotors-royalenfield\\template1.png": {
+    "mtime": 1782102910.912411,
+    "ast_hash": "297c178b36d61722e6f42c8bafd1a2fd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Dpm-skoda\\logo-dark.png": {
+    "mtime": 1782102911.2122202,
+    "ast_hash": "0a0c1a552be80d1a3fbbec582a602ec3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Dpm-skoda\\logo-light.png": {
+    "mtime": 1782102911.2286646,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Dpm-skoda\\template.png": {
+    "mtime": 1782102911.2554483,
+    "ast_hash": "7cf41006ca820fa8ab73f80170152b4d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Dpm-skoda\\template1.png": {
+    "mtime": 1782102911.2764597,
+    "ast_hash": "7ab55132819f45c725c7ed26f4ef2029",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Jameshdpur-skoda\\logo-dark.png": {
+    "mtime": 1782102911.2996533,
+    "ast_hash": "0a0c1a552be80d1a3fbbec582a602ec3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Jameshdpur-skoda\\logo-light.png": {
+    "mtime": 1782102911.3184516,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Jameshdpur-skoda\\template.png": {
+    "mtime": 1782102911.3392465,
+    "ast_hash": "4ca22c24d4df4083e7ff72d2a1f4ab2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Jameshdpur-skoda\\template1.png": {
+    "mtime": 1782102911.3619306,
+    "ast_hash": "e2db26c3bc1088915935466eedee4fd9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Raja-skoda\\logo-dark.png": {
+    "mtime": 1782102911.3883975,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Raja-skoda\\logo-light.png": {
+    "mtime": 1782102911.4057996,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Raja-skoda\\template.png": {
+    "mtime": 1782102911.4289246,
+    "ast_hash": "384cee92f9fbd331c297258b52b3e9be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Skoda-accounts\\Raja-skoda\\template1.png": {
+    "mtime": 1782102911.450635,
+    "ast_hash": "ce287f21536573d9af5408f967b550ff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Bellad-tata\\logo-dark.png": {
+    "mtime": 1782102911.4789758,
+    "ast_hash": "7801370749bd00d9bbea20c92d2378ea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Bellad-tata\\logo-light.png": {
+    "mtime": 1782102911.4996002,
+    "ast_hash": "19cbe0f5ceabed53847f36c951d6aed4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Bellad-tata\\template.png": {
+    "mtime": 1782102911.523399,
+    "ast_hash": "27892aa7ab7df7c5a07ff7647d52392b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Bellad-tata\\template1.png": {
+    "mtime": 1782102911.5620804,
+    "ast_hash": "70e82b574251a60a6680d0a08ca89bcb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-delhi\\logo-dark.png": {
+    "mtime": 1782102911.5884478,
+    "ast_hash": "65f6489f3f9a671c3f75972ef8672659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-delhi\\logo-light.png": {
+    "mtime": 1782127046.5069304,
+    "ast_hash": "ba3d04b3798549669eda29558f4b71ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-delhi\\template.png": {
+    "mtime": 1782102911.6288214,
+    "ast_hash": "a582f455af31168dc711b94069836d9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-delhi\\template1.png": {
+    "mtime": 1782102911.6514807,
+    "ast_hash": "d7d5d8742571870c2adbf68a03aae67f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-guntur\\logo-dark.png": {
+    "mtime": 1782102911.6790247,
+    "ast_hash": "65f6489f3f9a671c3f75972ef8672659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-guntur\\logo-light.png": {
+    "mtime": 1782102911.699789,
+    "ast_hash": "7ae4b040a166714702f21206dacd0296",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-guntur\\template.png": {
+    "mtime": 1782102911.7254,
+    "ast_hash": "f04533bfe769b86ce43b6ba4392b9a36",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-guntur\\template1.png": {
+    "mtime": 1782102911.7384927,
+    "ast_hash": "92c0d06c8398a5222c5025b9f04f6b2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-hyderabad\\logo-dark.png": {
+    "mtime": 1782102911.7703862,
+    "ast_hash": "65f6489f3f9a671c3f75972ef8672659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-hyderabad\\logo-light.png": {
+    "mtime": 1782102911.788411,
+    "ast_hash": "7ae4b040a166714702f21206dacd0296",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-hyderabad\\template.png": {
+    "mtime": 1782102911.8124082,
+    "ast_hash": "650a93d00fe0b859fb3a23a8f74212d0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-hyderabad\\template1.png": {
+    "mtime": 1782102911.8312461,
+    "ast_hash": "962c03bcdbf78730ce5200032eab85c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vijayawada\\logo-dark.png": {
+    "mtime": 1782102911.857528,
+    "ast_hash": "65f6489f3f9a671c3f75972ef8672659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vijayawada\\logo-light.png": {
+    "mtime": 1782102911.8788884,
+    "ast_hash": "7ae4b040a166714702f21206dacd0296",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vijayawada\\template.png": {
+    "mtime": 1782102911.8995268,
+    "ast_hash": "3255faf2ded237084c6b1c1ecefbc7cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vijayawada\\template1.png": {
+    "mtime": 1782102911.9234314,
+    "ast_hash": "6d3d9c91663e63a6bbabcd39188e87aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vizag\\logo-dark.png": {
+    "mtime": 1782102911.9496677,
+    "ast_hash": "65f6489f3f9a671c3f75972ef8672659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vizag\\logo-light.png": {
+    "mtime": 1782102911.9705462,
+    "ast_hash": "7ae4b040a166714702f21206dacd0296",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vizag\\template.png": {
+    "mtime": 1782102911.9893987,
+    "ast_hash": "1a6ab38a86f6ace0488d2879cbf8f447",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jasper-tata-vizag\\template1.png": {
+    "mtime": 1782102912.0122256,
+    "ast_hash": "2c41c6b4227fc2ab53edfa2002e6a02a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jayaraj-tata\\logo-dark.png": {
+    "mtime": 1782102912.038161,
+    "ast_hash": "1e7cada2ba037419bdc9e41a246b904e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jayaraj-tata\\logo-light.png": {
+    "mtime": 1782102912.0615258,
+    "ast_hash": "4533993d43ecc2f26b0b7d9acbd5857e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jayaraj-tata\\template.png": {
+    "mtime": 1782102912.0789528,
+    "ast_hash": "0e036eaa5525e5c94c2c3fc784f33bc7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Jayaraj-tata\\template1.png": {
+    "mtime": 1782102912.1009092,
+    "ast_hash": "470fe152baa294c44892f7a70d3e65a5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Kaveri-tata\\logo-dark.png": {
+    "mtime": 1782102912.1262312,
+    "ast_hash": "37c42ad63e4b1e4157723468863690b3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Kaveri-tata\\logo-light.png": {
+    "mtime": 1782102912.141961,
+    "ast_hash": "780cf233a60b080f255b6ddf0a9a95ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Kaveri-tata\\template.png": {
+    "mtime": 1782102912.1635823,
+    "ast_hash": "822e7858a6fafddebcfa0fe7c2163638",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Kaveri-tata\\template1.png": {
+    "mtime": 1782102912.1889205,
+    "ast_hash": "f35e1891fad75c3f42546c60e53a5cb3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Lakshmi-tata\\logo-dark.png": {
+    "mtime": 1782102912.2122264,
+    "ast_hash": "0e3f586684c8baa7a4e1bdb121a9d101",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Lakshmi-tata\\logo-light.png": {
+    "mtime": 1782102912.2288723,
+    "ast_hash": "36509c39593e4dada0e410cd837b9426",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Lakshmi-tata\\template.png": {
+    "mtime": 1782102912.2557504,
+    "ast_hash": "132403b8872b223ebcf7b4dd7e2e41f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Lakshmi-tata\\template1.png": {
+    "mtime": 1782102912.2761877,
+    "ast_hash": "d11c61feb7af5b6d5a9b709cd98168d8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Lakshmi-tata\\template_test.png": {
+    "mtime": 1782285315.2954779,
+    "ast_hash": "c4b91bd6479aaeb40653f58e336f40ca",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Shiva-tata\\logo-dark.png": {
+    "mtime": 1782102912.301536,
+    "ast_hash": "4e28d60d9c32f038f043cf2e471e27c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Shiva-tata\\logo-light.png": {
+    "mtime": 1782102912.3213277,
+    "ast_hash": "5ada7c413d76ae0ec429f2d5ddf5f7f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Shiva-tata\\template.png": {
+    "mtime": 1782102912.3383653,
+    "ast_hash": "1160ade7233caed1231ed36cf5cac091",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\Shiva-tata\\template1.png": {
+    "mtime": 1782102912.3636816,
+    "ast_hash": "fcf1a8563fbfa149714ce5292fc79f72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\true-sai\\logo-dark.png": {
+    "mtime": 1782102912.388239,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\true-sai\\logo-light.png": {
+    "mtime": 1782102912.4119928,
+    "ast_hash": "8e2ed2fead398e133d2d5045bb392e3a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\true-sai\\template.png": {
+    "mtime": 1782102912.4330914,
+    "ast_hash": "d08117603480b9246e153b13e1d89865",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Tata-accounts\\true-sai\\template1.png": {
+    "mtime": 1782102912.4551659,
+    "ast_hash": "8c51b7b1f4b7e2b3d76f479b91086baf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Kakatiya-toyota\\logo-dark.png": {
+    "mtime": 1782102912.4811256,
+    "ast_hash": "33fb6f5f15c16d3ba8dd5b16a01ff6f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Kakatiya-toyota\\logo-light.png": {
+    "mtime": 1782102912.502854,
+    "ast_hash": "b35512e346d0d50146edd70a2c99ce38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Kakatiya-toyota\\template.png": {
+    "mtime": 1782102912.526307,
+    "ast_hash": "de6560ff89839328992b474a6dd39f01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Kakatiya-toyota\\template1.png": {
+    "mtime": 1782102912.5442116,
+    "ast_hash": "631924e6787823b6286e64e7c0c8e3f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Nandi-toyota\\logo-dark.png": {
+    "mtime": 1782102912.5733378,
+    "ast_hash": "22c4e966f2888448ee8376884681a9cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Nandi-toyota\\logo-light.png": {
+    "mtime": 1782102912.5917246,
+    "ast_hash": "f6eb40918ad7f1549d940a7501bbc689",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Nandi-toyota\\template.png": {
+    "mtime": 1782102912.6121233,
+    "ast_hash": "55a8045af6488e34e2c752d8b5882b76",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Nandi-toyota\\template1.png": {
+    "mtime": 1782102912.6289177,
+    "ast_hash": "4fdaf59e4ec63939495dee6be5c33de8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Palace-toyota\\logo-dark.png": {
+    "mtime": 1782102912.6617422,
+    "ast_hash": "27257e84db83a841fee7cb46c4bf9c5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Palace-toyota\\logo-light.png": {
+    "mtime": 1782102912.6862955,
+    "ast_hash": "569fffc337786748aeab3088ce7281ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Palace-toyota\\template.png": {
+    "mtime": 1782102912.705568,
+    "ast_hash": "d05919d75d228e88d700efb2b97cc0ce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Palace-toyota\\template1.png": {
+    "mtime": 1782102912.7286556,
+    "ast_hash": "d2d3dc4327a26b01ce5f3432581d6196",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Patson-toyota\\logo-dark.png": {
+    "mtime": 1782102912.7553053,
+    "ast_hash": "c7622c9466b586351b3fdab0844d093d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Patson-toyota\\logo-light.png": {
+    "mtime": 1782102912.776111,
+    "ast_hash": "9b1fc991800afe6aca1ce8beefe7d690",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Patson-toyota\\template.png": {
+    "mtime": 1782102912.797545,
+    "ast_hash": "6c732122c1a77a8d00210f9aab68fa8b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Patson-toyota\\template1.png": {
+    "mtime": 1782102912.812228,
+    "ast_hash": "31810f6f23ba49c22d22f7449d5d7d20",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Shodha-toyota\\logo-dark.png": {
+    "mtime": 1782102912.8444312,
+    "ast_hash": "061b052e4500ead12b0b9b279ad3c018",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Shodha-toyota\\logo-light.png": {
+    "mtime": 1782102912.8622453,
+    "ast_hash": "f5bc8311de0ffae7d331edc46be0fb56",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Shodha-toyota\\template.png": {
+    "mtime": 1782102912.8883946,
+    "ast_hash": "ed9e6b13ecc43542c00f3d6ba191f20d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Shodha-toyota\\template1.png": {
+    "mtime": 1782102912.9080663,
+    "ast_hash": "c14145f4dc2cfd150573028a8f370635",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Viva-toyota\\logo-dark.png": {
+    "mtime": 1782102912.9289503,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Viva-toyota\\logo-light.png": {
+    "mtime": 1782102912.9558408,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Viva-toyota\\template.png": {
+    "mtime": 1782102912.9762304,
+    "ast_hash": "6dc18fca381af6474d5a63723d0076b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Toyota-accounts\\Viva-toyota\\template1.png": {
+    "mtime": 1782102912.9995487,
+    "ast_hash": "d4aaf360d35fe1a479d51fc3cfaa3270",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore-white\\logo-dark.png": {
+    "mtime": 1782102913.1146822,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore-white\\logo-light.png": {
+    "mtime": 1782102913.1381607,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore-white\\template.png": {
+    "mtime": 1782102913.157889,
+    "ast_hash": "906e515a7172cbcc6206cdd2a3328b55",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore-white\\template1.png": {
+    "mtime": 1782102913.1798015,
+    "ast_hash": "52a5b099cb1db5f7bcd92934f1992a24",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore\\logo-dark.png": {
+    "mtime": 1782102913.028726,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore\\logo-light.png": {
+    "mtime": 1782102913.0495107,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore\\template.png": {
+    "mtime": 1782102913.0711946,
+    "ast_hash": "3437a6ff8a4947fa8495f61390d7c74f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Uv-accounts\\Uv-bangalore\\template1.png": {
+    "mtime": 1782102913.0882146,
+    "ast_hash": "ea534cb2d749d4588b4907c258cc900f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-dark\\logo-dark.png": {
+    "mtime": 1782102913.305361,
+    "ast_hash": "51da09c4092a48dd797e70320f7c19b2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-dark\\logo-light.png": {
+    "mtime": 1782102913.3263185,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-dark\\template.png": {
+    "mtime": 1782102913.3459237,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-dark\\template1.png": {
+    "mtime": 1782102913.371699,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-light\\logo-dark.png": {
+    "mtime": 1782102913.3936472,
+    "ast_hash": "0bc3d5b4a6195d1c6b0808610799c486",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-light\\logo-light.png": {
+    "mtime": 1782102913.4148405,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-light\\template.png": {
+    "mtime": 1782102913.4381056,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\EVM-light\\template1.png": {
+    "mtime": 1782102913.461915,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-dark\\logo-dark.png": {
+    "mtime": 1782102913.4788282,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-dark\\logo-light.png": {
+    "mtime": 1782102913.5053527,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-dark\\template.png": {
+    "mtime": 1782102913.52863,
+    "ast_hash": "08d937e4c1eb2c9579836e3921967716",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-dark\\template1.png": {
+    "mtime": 1782102913.5497706,
+    "ast_hash": "5fbc035540598a9ce75f49c61a49e0a7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-light\\logo-dark.png": {
+    "mtime": 1782102913.5778491,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-light\\logo-light.png": {
+    "mtime": 1782102913.5994766,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-light\\template.png": {
+    "mtime": 1782102913.6201026,
+    "ast_hash": "5ca2f13dafa1e9d81ea9c85642d1e97b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\Phoenix-light\\template1.png": {
+    "mtime": 1782102913.6385915,
+    "ast_hash": "ea55af0d267ad1b09601a31f5eacecf2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Alambagh\\logo-dark.png": {
+    "mtime": 1782102913.6679156,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Alambagh\\logo-light.png": {
+    "mtime": 1782102913.6878514,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Alambagh\\template.png": {
+    "mtime": 1782102913.712067,
+    "ast_hash": "c362bb3516e87f3b3326163f52211f3a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Alambagh\\template1.png": {
+    "mtime": 1782102913.7309146,
+    "ast_hash": "4abe46325edd1c6fe33bf6d1b7dcdfc6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Apple\\logo-dark.png": {
+    "mtime": 1782102913.7618828,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Apple\\logo-light.png": {
+    "mtime": 1782102913.783795,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Apple\\template.png": {
+    "mtime": 1782102913.8055646,
+    "ast_hash": "92a4b1c0921ae7579d6710df208861b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Apple\\template1.png": {
+    "mtime": 1782102913.8283374,
+    "ast_hash": "1fc2ff1385a7f2d428af73507c8bde6c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Autobhan\\logo-dark.png": {
+    "mtime": 1782102913.855532,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Autobhan\\logo-light.png": {
+    "mtime": 1782102913.9311595,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Autobhan\\template.png": {
+    "mtime": 1782102913.9555693,
+    "ast_hash": "bbf8170c5b92b2d4a8dfaee3bfdeaacf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Autobhan\\template1.png": {
+    "mtime": 1782102913.978637,
+    "ast_hash": "0f8f963fcce1c69490f42f0acd204cdc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Bangalore\\logo-dark.png": {
+    "mtime": 1782102914.0098584,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Bangalore\\logo-light.png": {
+    "mtime": 1782102914.031263,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Bangalore\\template.png": {
+    "mtime": 1782102914.0555522,
+    "ast_hash": "219bce293652e9a6f916b7318b0d3649",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Bangalore\\template1.png": {
+    "mtime": 1782102914.0759914,
+    "ast_hash": "0663e79e86097bda6004e5a8e37c41ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Dehradyun\\logo-dark.png": {
+    "mtime": 1782102914.0996099,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Dehradyun\\logo-light.png": {
+    "mtime": 1782102914.1230717,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Dehradyun\\template.png": {
+    "mtime": 1782102914.141718,
+    "ast_hash": "cc60ec64b648925bff6086b5f34b7f73",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Dehradyun\\template1.png": {
+    "mtime": 1782102914.1618674,
+    "ast_hash": "594a9f48ea80996d752762d87f8e3444",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Frontier\\logo-dark.png": {
+    "mtime": 1782102914.189463,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Frontier\\logo-light.png": {
+    "mtime": 1782102914.2151809,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Frontier\\template.png": {
+    "mtime": 1782102914.2380939,
+    "ast_hash": "069e068a0afd25e781d153c796b70a90",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Frontier\\template1.png": {
+    "mtime": 1782102914.2553976,
+    "ast_hash": "fe368f26b24eb7c4b2ef2962eea8a63b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Gorakpur\\logo-dark.png": {
+    "mtime": 1782102914.2848423,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Gorakpur\\logo-light.png": {
+    "mtime": 1782102914.3049784,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Gorakpur\\template.png": {
+    "mtime": 1782102914.3285644,
+    "ast_hash": "cac1dd218a5b2288bf659a7f7c1e58ca",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Gorakpur\\template1.png": {
+    "mtime": 1782102914.3497186,
+    "ast_hash": "dbc2eb598f4330e46ee408945a2ee94b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Haldawani\\logo-dark.png": {
+    "mtime": 1782102914.3785114,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Haldawani\\logo-light.png": {
+    "mtime": 1782102914.3997989,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Haldawani\\template.png": {
+    "mtime": 1782102914.4229283,
+    "ast_hash": "c71abecb0f0295ae5786d8c9865cf5be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Haldawani\\template1.png": {
+    "mtime": 1782102914.444779,
+    "ast_hash": "f8ce606114ab918b262abad19193ab50",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Hubli\\logo-dark.png": {
+    "mtime": 1782102914.471137,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Hubli\\logo-light.png": {
+    "mtime": 1782102914.491613,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Hubli\\template.png": {
+    "mtime": 1782102914.5118012,
+    "ast_hash": "00afd30b2266eb5b24f35f5e9aa938eb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Hubli\\template1.png": {
+    "mtime": 1782102914.5330315,
+    "ast_hash": "1bbbd8510954d07410d04b0f5763d98b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Jodhpur\\logo-dark.png": {
+    "mtime": 1782102914.5554824,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Jodhpur\\logo-light.png": {
+    "mtime": 1782102914.5787847,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Jodhpur\\template.png": {
+    "mtime": 1782102914.600957,
+    "ast_hash": "3f4fbac8a4998e8e381e5e790f970398",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Jodhpur\\template1.png": {
+    "mtime": 1782102914.6230617,
+    "ast_hash": "247d38f7128f70b8168fc185413b5421",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Kun\\logo-dark.png": {
+    "mtime": 1782102914.64938,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Kun\\logo-light.png": {
+    "mtime": 1782102914.6645892,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Kun\\template.png": {
+    "mtime": 1782102914.6909497,
+    "ast_hash": "0309d651c5318ea8ff0d3062da4a9315",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Kun\\template1.png": {
+    "mtime": 1782102914.7117186,
+    "ast_hash": "4bc439bad2dc8904583bc589b7f10cd0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-LM\\logo-dark.png": {
+    "mtime": 1782102915.1013806,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-LM\\logo-light.png": {
+    "mtime": 1782102915.1256464,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-LM\\template.png": {
+    "mtime": 1782102915.138891,
+    "ast_hash": "d5e489ebac7427a2d6c128abd0db16ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-LM\\template1.png": {
+    "mtime": 1782102915.1615815,
+    "ast_hash": "0c3cbd3ef1d3bbcbf69ead38f22eba23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-dark\\logo-dark.png": {
+    "mtime": 1782102914.7381582,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-dark\\logo-light.png": {
+    "mtime": 1782102914.7619247,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-dark\\template.png": {
+    "mtime": 1782102914.778721,
+    "ast_hash": "cec28cb719774a94e21bb5bb591424a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-dark\\template1.png": {
+    "mtime": 1782102914.805105,
+    "ast_hash": "26dc4d5b880afc0e1f4b4e34d6a14d1d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-light\\logo-dark.png": {
+    "mtime": 1782102914.8287263,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-light\\logo-light.png": {
+    "mtime": 1782102914.8535006,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-light\\template.png": {
+    "mtime": 1782102914.874159,
+    "ast_hash": "47ab47a11330686cfa9215189f83a712",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lally-light\\template1.png": {
+    "mtime": 1782102914.8960304,
+    "ast_hash": "94084b300261e8aa49724bd40c5e7655",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lifetech\\logo-dark.png": {
+    "mtime": 1782102915.0119224,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lifetech\\logo-light.png": {
+    "mtime": 1782102915.0285664,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lifetech\\template.png": {
+    "mtime": 1782102915.0550625,
+    "ast_hash": "eb9861f092bb25c84128214281fe3ca9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lifetech\\template1.png": {
+    "mtime": 1782102915.080052,
+    "ast_hash": "1dd8cc60b20a85fdbe2519f0bd261e70",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lucknow\\logo-dark.png": {
+    "mtime": 1782102915.1879556,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lucknow\\logo-light.png": {
+    "mtime": 1782102915.212584,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lucknow\\template.png": {
+    "mtime": 1782102915.2377546,
+    "ast_hash": "3e22731d7cf23615a64daf4b44ec95a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Lucknow\\template1.png": {
+    "mtime": 1782102915.2550275,
+    "ast_hash": "ed64d10169af5c26f1cede3757a0c9b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mandi\\logo-dark.png": {
+    "mtime": 1782102915.282554,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mandi\\logo-light.png": {
+    "mtime": 1782102915.3053722,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mandi\\template.png": {
+    "mtime": 1782102915.3266544,
+    "ast_hash": "d3d824ac26219b4787c647d08d73ab23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mandi\\template1.png": {
+    "mtime": 1782102915.346344,
+    "ast_hash": "27e363c070052a2195a7dba0827cbb1e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Manglore\\logo-dark.png": {
+    "mtime": 1782102915.3733232,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Manglore\\logo-light.png": {
+    "mtime": 1782102915.3930235,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Manglore\\template.png": {
+    "mtime": 1782102915.411636,
+    "ast_hash": "914b46bc03a3a50e04c28416f0f1b2af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Manglore\\template1.png": {
+    "mtime": 1782102915.43802,
+    "ast_hash": "396d2465b05ee35e919739d071e3e7a2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Moradabad\\logo-dark.png": {
+    "mtime": 1782102915.461858,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Moradabad\\logo-light.png": {
+    "mtime": 1782102915.4831505,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Moradabad\\template.png": {
+    "mtime": 1782102915.5049436,
+    "ast_hash": "bc9ff442e0b96b8f970289d735eafc54",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Moradabad\\template1.png": {
+    "mtime": 1782102915.5281081,
+    "ast_hash": "4331ab9da71c43cbb0a217800ab2c942",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mysore\\logo-dark.png": {
+    "mtime": 1782102915.550893,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mysore\\logo-light.png": {
+    "mtime": 1782102915.5732646,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mysore\\template.png": {
+    "mtime": 1782102915.59294,
+    "ast_hash": "3d81c48e964c306d9b21125b9d999612",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Mysore\\template1.png": {
+    "mtime": 1782102915.6144855,
+    "ast_hash": "a3af35cd1662dc2acc71686d603d056f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Nagpur\\logo-dark.png": {
+    "mtime": 1782102915.640446,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Nagpur\\logo-light.png": {
+    "mtime": 1782102915.6616325,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Nagpur\\template.png": {
+    "mtime": 1782102915.6788244,
+    "ast_hash": "4cd0f2398b2d22f9918fc4bf49f3720f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Nagpur\\template1.png": {
+    "mtime": 1782102915.7088182,
+    "ast_hash": "be64230a549c5ad181f67a88266c292f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-NoidaDelhi\\logo-dark.png": {
+    "mtime": 1782102915.7347739,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-NoidaDelhi\\logo-light.png": {
+    "mtime": 1782102915.756171,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-NoidaDelhi\\template.png": {
+    "mtime": 1782102915.7791753,
+    "ast_hash": "ba366f0f415f7abdef3a0ef9b98ac066",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-NoidaDelhi\\template1.png": {
+    "mtime": 1782102915.7979772,
+    "ast_hash": "23fdf26fcc3fd74e8ccafb49a1e20ff9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Palace-Cross\\logo-dark.png": {
+    "mtime": 1782102915.8231351,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Palace-Cross\\logo-light.png": {
+    "mtime": 1782102915.8379705,
+    "ast_hash": "ed7c0c8920b6e21e81636e778ba12eb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Palace-Cross\\template.png": {
+    "mtime": 1782102915.8800194,
+    "ast_hash": "b325abb70112aadaa21fc88984c08a94",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Palace-Cross\\template1.png": {
+    "mtime": 1782102915.9052663,
+    "ast_hash": "18ce524ff37173bc40d902ace1505589",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Raipur\\logo-dark.png": {
+    "mtime": 1782102915.9302225,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Raipur\\logo-light.png": {
+    "mtime": 1782102915.9494498,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Raipur\\template.png": {
+    "mtime": 1782102915.973018,
+    "ast_hash": "a9bb74f7f29f5923b3d41268e3d30276",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Raipur\\template1.png": {
+    "mtime": 1782102915.994367,
+    "ast_hash": "24c245a9d899c3be09a152adecd665b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Singar\\logo-dark.png": {
+    "mtime": 1782102916.0196054,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Singar\\logo-light.png": {
+    "mtime": 1782102916.0405855,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Singar\\template.png": {
+    "mtime": 1782102916.0616887,
+    "ast_hash": "25bab1df76af1a3e6b3f88a87ca8c54f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Singar\\template1.png": {
+    "mtime": 1782102916.089759,
+    "ast_hash": "2bc57054aff5cf7a51339840b98c10cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Vellore\\logo-dark.png": {
+    "mtime": 1782102916.1118562,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Vellore\\logo-light.png": {
+    "mtime": 1782102916.1377642,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Vellore\\template.png": {
+    "mtime": 1782102916.1618984,
+    "ast_hash": "e1b699c9cc538873925f5372622ef402",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Vellore\\template1.png": {
+    "mtime": 1782102916.184649,
+    "ast_hash": "fa192d3802e128550c5f9cb916f3700a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Yamunanagar\\logo-dark.png": {
+    "mtime": 1782102916.2118955,
+    "ast_hash": "a62e8d194638bf0afea63970e8ce29c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Yamunanagar\\logo-light.png": {
+    "mtime": 1782102916.2322283,
+    "ast_hash": "6fe63e433b3dcc1c36bb0cba75ac9a66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Yamunanagar\\template.png": {
+    "mtime": 1782102916.2551527,
+    "ast_hash": "de6a3b077d434fab3919f8f09fe1b4b2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-Yamunanagar\\template1.png": {
+    "mtime": 1782102916.2784762,
+    "ast_hash": "d486d7717e2355dd9d2e78a212400a35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-landmark\\logo-dark.png": {
+    "mtime": 1782102914.9245129,
+    "ast_hash": "21fc14db2375b1cd935685272323b3dc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-landmark\\logo-light.png": {
+    "mtime": 1782102914.9431663,
+    "ast_hash": "1de6763c525cf173d574c287b672a1ba",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-landmark\\template.png": {
+    "mtime": 1782102914.9644804,
+    "ast_hash": "e7a402924b9503bdbe83509cad9520a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\VW-accounts\\VW-landmark\\template1.png": {
+    "mtime": 1782102914.9879515,
+    "ast_hash": "1a02422c9ffdc0e49f80f4042fdabed6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Vinfast-accounts\\Vinfast-mysore\\logo-dark.png": {
+    "mtime": 1782102913.2122588,
+    "ast_hash": "fd9bc5b0c37312a77d27e037ef66e8fe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Vinfast-accounts\\Vinfast-mysore\\logo-light.png": {
+    "mtime": 1782102913.2305906,
+    "ast_hash": "fa045e3677321ab9a16ad4f9ba025ff4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Vinfast-accounts\\Vinfast-mysore\\template.png": {
+    "mtime": 1782102913.255234,
+    "ast_hash": "f43840362a5ed9c5c51da62271f347e6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\dealers\\Vinfast-accounts\\Vinfast-mysore\\template1.png": {
+    "mtime": 1782102913.2759933,
+    "ast_hash": "cf1224f323ddf949c29d93e77e7b0f95",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo.png": {
+    "mtime": 1782102902.6297207,
+    "ast_hash": "856ac4c74d81fc47e8905f33c392f125",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\Royalenfield.png": {
+    "mtime": 1782102916.4116383,
+    "ast_hash": "aab8f209bc0423571db50e9944c6e945",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\kaveri.png": {
+    "mtime": 1782102916.2996838,
+    "ast_hash": "ebc9fee614772549baec2c4a6b42a6ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\kumardark.png": {
+    "mtime": 1782102916.321937,
+    "ast_hash": "07931e8152463a23058166b2cc6595fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\kumarlight.png": {
+    "mtime": 1782102916.3492718,
+    "ast_hash": "a7768fc778191f888d53923b390ab13a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\landmark-renault.png": {
+    "mtime": 1782102916.3619466,
+    "ast_hash": "7e0ff188e3f1c73e1ae09a50b17e6736",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\renault.png": {
+    "mtime": 1782102916.3909638,
+    "ast_hash": "3dfe0751acd529aba247646b254f67b3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logo\\vinfast.png": {
+    "mtime": 1782102916.4334083,
+    "ast_hash": "2709daa500b21e947aa59231491ab5bf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\assets\\logob.png": {
+    "mtime": 1782102902.6582394,
+    "ast_hash": "150c50ae0f96323489115b25b7b9627a",
+    "semantic_hash": ""
+  },
+  "assets/cars/Ashoka/Bada_dost.jpg": {
+    "mtime": 1782214442.8179617,
+    "ast_hash": "6029f1999e9075f5e64b2f84b9fc39f0",
+    "semantic_hash": ""
+  },
+  "assets/cars/Ashoka/Dost+xl.jpg": {
+    "mtime": 1782214379.4218822,
+    "ast_hash": "b8ca0583190bc5d48867d29d80b892ae",
+    "semantic_hash": ""
+  },
+  "assets/cars/Ashoka/saathi.png": {
+    "mtime": 1782214462.5357044,
+    "ast_hash": "ec38e3b48e096712bb0ec3d6455b8635",
+    "semantic_hash": ""
+  },
+  "assets/cars/ford/endeavour/silver.png": {
+    "mtime": 1781861400.9603126,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/ford/mustang/red.png": {
+    "mtime": 1781861400.9618447,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/black.png": {
+    "mtime": 1781780331.8341186,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/black/front.png": {
+    "mtime": 1781783206.2861345,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/black/three_quarter.png": {
+    "mtime": 1781783206.2861345,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/white.png": {
+    "mtime": 1781780331.8341186,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/white/front.png": {
+    "mtime": 1781783206.2871325,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/thar/white/three_quarter.png": {
+    "mtime": 1781783206.2871325,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/xuv700/white.png": {
+    "mtime": 1781780331.8351161,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/xuv700/white/front.png": {
+    "mtime": 1781783206.2888038,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/mahindra/xuv700/white/three_quarter.png": {
+    "mtime": 1781783206.2888038,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/All New Altroz.png": {
+    "mtime": 1781670116.4453945,
+    "ast_hash": "c2ca9b6c2f2dc0ebcf7f49926630bedc",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Creta.png": {
+    "mtime": 1781673135.9799404,
+    "ast_hash": "44ad53a44ce7d44c745a794ead5b6f88",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Curvv EV.png": {
+    "mtime": 1781670128.9659822,
+    "ast_hash": "0fb610d4b86eaf72de4460e8d5587472",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Curvv.png": {
+    "mtime": 1781670084.4986506,
+    "ast_hash": "981cc29a0f05466dcd15d5f6820b3527",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Fortuner.png": {
+    "mtime": 1781673135.9799404,
+    "ast_hash": "b65df81e3c6275d484f172c2d6e12ad0",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Harrier EV.png": {
+    "mtime": 1781669951.8321352,
+    "ast_hash": "11d24388118a635b1698d0a4a24b40c9",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Harrier.png": {
+    "mtime": 1781670103.5106719,
+    "ast_hash": "1f7cb1c83e022005421a43789a16048b",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Nexon.png": {
+    "mtime": 1781670096.0201147,
+    "ast_hash": "02c0812a6f0ad0f3d06977258f3c2418",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Punch EV.png": {
+    "mtime": 1781670090.7743204,
+    "ast_hash": "f2f49d46595dc8ee5f3a7ac57dfe5b57",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Safari.png": {
+    "mtime": 1781669946.5006695,
+    "ast_hash": "17daea0f3e88accc347939436033b2cd",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Seltos.png": {
+    "mtime": 1781673135.9799404,
+    "ast_hash": "7283017e8eacc943c9152bd0fcc9aa97",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Sierra.png": {
+    "mtime": 1781669939.2189424,
+    "ast_hash": "ae84aeed0ae9c5b79919220eb077f884",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Thar.png": {
+    "mtime": 1781673135.9799404,
+    "ast_hash": "8b866c32225bacc05f8c79d772ba1b3f",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/The New Punch.png": {
+    "mtime": 1781670112.2483757,
+    "ast_hash": "2335d3acfbdc7942bb42349e2f9bdcb2",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Tiago EV.png": {
+    "mtime": 1781670138.2113228,
+    "ast_hash": "55041cb059331c7773bdf3a65c6712ff",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Tiago.png": {
+    "mtime": 1781670133.6603165,
+    "ast_hash": "a11ec1885e85f6267e9c17f959805773",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Tigor EV.png": {
+    "mtime": 1781670069.7721786,
+    "ast_hash": "938ef807af214a947a56637fd65254f6",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/Tigor.png": {
+    "mtime": 1781670121.5285926,
+    "ast_hash": "d8ad3825b88e388df02ac9d835b763e3",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/altroz/white.png": {
+    "mtime": 1781861400.957317,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/altroz/white/front.png": {
+    "mtime": 1781783206.2851365,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/altroz/white/three_quarter.png": {
+    "mtime": 1781783206.2851365,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/blue.png": {
+    "mtime": 1781780919.6438053,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/blue/front.png": {
+    "mtime": 1781783206.2798955,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/blue/three_quarter.png": {
+    "mtime": 1781783206.2808926,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/white.png": {
+    "mtime": 1781780919.6558094,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/white/front.png": {
+    "mtime": 1781783206.2808926,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/curvv/white/three_quarter.png": {
+    "mtime": 1781783206.2808926,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/harrier/white/front.png": {
+    "mtime": 1781783206.284139,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/harrier/white/three_quarter.png": {
+    "mtime": 1781783206.284139,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/red.png": {
+    "mtime": 1781780919.6438053,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/red/front.png": {
+    "mtime": 1781783206.276382,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/red/three_quarter.png": {
+    "mtime": 1781783206.276382,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/white.png": {
+    "mtime": 1781780919.6438053,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/white/front.png": {
+    "mtime": 1781783206.2788687,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/nexon/white/three_quarter.png": {
+    "mtime": 1781783206.2795157,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/safari/white/front.png": {
+    "mtime": 1781783206.283142,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/tata/safari/white/three_quarter.png": {
+    "mtime": 1781783206.283142,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/1778064762_ec04b1e58d74f8a9d74b.png": {
+    "mtime": 1782274432.9143043,
+    "ast_hash": "168fe274677958be35d58a1731f13073",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/1778064794_a833e5ea7e085ecae33c.png": {
+    "mtime": 1782274432.970111,
+    "ast_hash": "36d1c3a9dbf36c8d0a927ee97cd85591",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/1778064829_287bc99dbd9a059e7a46.png": {
+    "mtime": 1782274432.9951582,
+    "ast_hash": "2a7be9eb43d0101d5c0143f69f26e06d",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/fortuner/black.png": {
+    "mtime": 1781861400.9583185,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/hyryder/blue.png": {
+    "mtime": 1781861400.9593136,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/cars/toyota/innova/bronze.png": {
+    "mtime": 1781861400.9593136,
+    "ast_hash": "91e42db1c66c0b276abf6234dc50b2eb",
+    "semantic_hash": ""
+  },
+  "assets/dealers/Ford-motors/Harpreet-ford-chennai/endeavour_banner.jpg": {
+    "mtime": 1782104641.7565455,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "assets/dealers/Ford-motors/Harpreet-ford-chennai/mustang_overlay.png": {
+    "mtime": 1782104641.7565455,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "assets/dealers/Tata-accounts/Jasper-tata-delhi/diwali_banner_1.png": {
+    "mtime": 1782104641.7538753,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "assets/dealers/Tata-accounts/Jasper-tata-delhi/nexon_promo.jpg": {
+    "mtime": 1782104641.75642,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "assets/dealers/Toyota-group/Lanson-toyota-mumbai/hyryder_showcase.png": {
+    "mtime": 1782104641.7565455,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template.png": {
+    "mtime": 1781933731.3283408,
+    "ast_hash": "f04533bfe769b86ce43b6ba4392b9a36",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template1.png": {
+    "mtime": 1781933706.845743,
+    "ast_hash": "70e82b574251a60a6680d0a08ca89bcb",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template2.png": {
+    "mtime": 1781933756.572484,
+    "ast_hash": "3255faf2ded237084c6b1c1ecefbc7cc",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template3.png": {
+    "mtime": 1781933773.1327515,
+    "ast_hash": "0e036eaa5525e5c94c2c3fc784f33bc7",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template4.png": {
+    "mtime": 1781933785.1725962,
+    "ast_hash": "822e7858a6fafddebcfa0fe7c2163638",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template5.png": {
+    "mtime": 1781933799.6765065,
+    "ast_hash": "132403b8872b223ebcf7b4dd7e2e41f2",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template6.png": {
+    "mtime": 1781933813.7588265,
+    "ast_hash": "1160ade7233caed1231ed36cf5cac091",
+    "semantic_hash": ""
+  },
+  "assets/delarshiptemplete/template7.png": {
+    "mtime": 1781933826.0565166,
+    "ast_hash": "d08117603480b9246e153b13e1d89865",
+    "semantic_hash": ""
+  },
+  "backend/assets/dealers/Ford-motors/Harpreet-ford-chennai/endeavour_banner.jpg": {
+    "mtime": 1782104608.5469973,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "backend/assets/dealers/Ford-motors/Harpreet-ford-chennai/mustang_overlay.png": {
+    "mtime": 1782104608.547996,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "backend/assets/dealers/Tata-accounts/Jasper-tata-delhi/diwali_banner_1.png": {
+    "mtime": 1782104608.5454905,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "backend/assets/dealers/Tata-accounts/Jasper-tata-delhi/nexon_promo.jpg": {
+    "mtime": 1782104608.5454905,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "backend/assets/dealers/Toyota-group/Lanson-toyota-mumbai/hyryder_showcase.png": {
+    "mtime": 1782104608.5469973,
+    "ast_hash": "52e9184554ed50e4b70e56f59163120e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\IPOPI\\Desktop\\AI image automation\\test_logo_temp.png": {
+    "mtime": 1782276776.9449928,
+    "ast_hash": "6f69e325c11a01aba7429825f45c2095",
+    "semantic_hash": ""
+  }
+}

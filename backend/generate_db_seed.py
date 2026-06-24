@@ -402,7 +402,17 @@ def main():
                         w, h = 1080, 1080
 
                     layout_meta = get_template_layout_metadata(brand_clean, template_name)
-                    safe_bbox = get_template_safe_zone_bbox(brand_clean, w, h)
+                    try:
+                        from services.template_analyzer import analyze_template_layout
+                        layout = analyze_template_layout(full_path)
+                        safe_bbox = {
+                            "safe_x": layout["hero_x"],
+                            "safe_y": layout["hero_y"],
+                            "safe_width": layout["hero_width"],
+                            "safe_height": layout["hero_height"]
+                        }
+                    except Exception:
+                        safe_bbox = get_template_safe_zone_bbox(brand_clean, w, h)
                     ar = get_template_aspect_ratio(w, h)
                     sql_statements.append(
                         f"INSERT INTO `templates` (`name`, `dealership_code`, `template_url_light`, `template_url_dark`, `status`, `layout_metadata`, `safe_zone_bbox`, `aspect_ratio`) \n"

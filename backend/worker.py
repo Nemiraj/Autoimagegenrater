@@ -10,7 +10,8 @@ import json
 import base64
 
 # Import SQLAlchemy sync connection pools to guarantee thread safety inside worker threads
-from database import sync_session, Task
+from database import sync_db, doc_to_model, model_to_doc, Dealership, Brand, Template, Task
+from bson import ObjectId
 
 # Config logging
 logger = logging.getLogger(__name__)
@@ -18,6 +19,37 @@ logger = logging.getLogger(__name__)
 # Output directory mimicking cloud storage locally
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "outputs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+FINAL_OUTPUT_DIR = os.path.join(OUTPUT_DIR, "final")
+os.makedirs(FINAL_OUTPUT_DIR, exist_ok=True)
+LOGOS_DIR = os.path.join(os.path.dirname(__file__), "logos")
+parent_assets_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets"))
+if os.path.exists(parent_assets_dir) and os.path.isdir(parent_assets_dir):
+    ASSETS_DIR = parent_assets_dir
+else:
+    ASSETS_DIR = os.path.join(os.path.dirname(__file__), "assets")
+
+def resolve_local_asset_path(url_path: str) -> Optional[str]:
+    if not url_path:
+        return None
+    import urllib.parse
+    parsed = urllib.parse.urlparse(url_path)
+    clean_path = parsed.path
+    
+    # Resolve brand logos
+    if "/assets/logos/" in clean_path:
+        filename = clean_path.split("/assets/logos/")[-1]
+        local_path = os.path.join(LOGOS_DIR, filename)
+        if os.path.exists(local_path):
+            return local_path
+            
+    # Resolve general assets
+    if "/assets/" in clean_path:
+        suffix = clean_path.split("/assets/")[-1]
+        local_path = os.path.join(ASSETS_DIR, suffix)
+        if os.path.exists(local_path):
+            return local_path
+            
+    return None
 
 # Resilient Import for Celery
 try:
@@ -48,6 +80,10 @@ else:
 def resolve_best_branding_template(templates: list) -> Optional[object]:
     if not templates:
         return None
+    # 0. Prioritize layout templates with 4:5 aspect ratio
+    for t in templates:
+        if getattr(t, "aspect_ratio", "") == "4:5" and "logo" not in t.name.lower():
+            return t
     # 1. Exact match for 'Template'
     for t in templates:
         if t.name.strip() == "Template":
@@ -369,17 +405,19 @@ def execute_generate_controlnet_image(prompt: str, negative_prompt: str, base64_
 def update_task_state(task_id: str, status: str, result_url: str = "", final_prompt: str = "") -> None:
     """Updates database task record using thread-safe synchronous connection."""
     try:
-        with sync_session() as session:
-            task = session.query(Task).filter(Task.task_id == task_id).first()
-            if task:
-                task.status = status
-                task.result_url = result_url
-                if final_prompt:
-                    task.final_prompt = final_prompt
-                session.commit()
-                logger.info(f"Database task {task_id} marked as {status} (URL: {result_url}, Prompt updated: {bool(final_prompt)})")
-            else:
-                logger.warning(f"Task record {task_id} not found in database.")
+        update_fields = {"status": status, "result_url": result_url}
+        if final_prompt:
+            update_fields["final_prompt"] = final_prompt
+        
+        # Try both formats for task_id
+        res = sync_db.tasks.update_one({"_id": ObjectId(task_id)}, {"$set": update_fields})
+        if res.matched_count == 0:
+            res = sync_db.tasks.update_one({"_id": task_id}, {"$set": update_fields})
+            
+        if res.matched_count > 0:
+            logger.info(f"Database task {task_id} marked as {status} (URL: {result_url}, Prompt updated: {bool(final_prompt)})")
+        else:
+            logger.warning(f"Task record {task_id} not found in database.")
     except Exception as db_err:
         logger.error(f"Failed to write task update to database: {db_err}")
 
@@ -390,9 +428,14 @@ def download_and_save_locally(
     model: str = "",
     brand_name: str = "",
     active_models: list = [],
-    model_colors: dict = {}
+    model_colors: dict = {},
+    template_record: Optional[object] = None,
+    brand_record: Optional[object] = None,
+    dealership_record: Optional[object] = None,
+    task_record: Optional[object] = None,
+    logo_record: Optional[object] = None
 ) -> str:
-    """Downloads remote visual locally and overlays single or multiple transparent car assets side-by-side."""
+    """Downloads remote visual locally, overlays range vehicles if needed, and saves raw and final branded images."""
     local_filename = f"{task_id}.png"
     local_path = os.path.join(OUTPUT_DIR, local_filename)
     saved_url = f"/static/outputs/{local_filename}"
@@ -479,6 +522,75 @@ def download_and_save_locally(
             else:
                 with open(local_path, "wb") as f:
                     f.write(bg_data)
+
+            # --- Pill Composition Execution ---
+            # If template exists, run Pillow composition
+            if template_record:
+                try:
+                    import asyncio
+                    from services.image_merger import composite_dealership_template
+                    
+                    # Read the raw image bytes that we just saved
+                    with open(local_path, "rb") as f:
+                        raw_bg_bytes = f.read()
+                    
+                    layout_metadata = None
+                    if template_record.layout_metadata:
+                        if isinstance(template_record.layout_metadata, str):
+                            layout_metadata = json.loads(template_record.layout_metadata)
+                        else:
+                            layout_metadata = template_record.layout_metadata
+                            
+                    brand_logo_path = None
+                    brand_logo_config = None
+                    if brand_record and brand_record.logo_url:
+                        brand_logo_path = resolve_local_asset_path(brand_record.logo_url)
+                        brand_logo_config = brand_record.logo_config
+                        
+                    dealership_info = {
+                        "name": dealership_record.name,
+                        "phone": dealership_record.phone,
+                        "address": dealership_record.address,
+                        "website": dealership_record.website
+                    } if dealership_record else None
+                    
+                    headline_text = task_record.headline if task_record else None
+                    subheadline_text = task_record.subheadline if task_record else None
+                    offer_text = task_record.offer_text if task_record else None
+                    brand_name_str = brand_record.name if brand_record else brand_name
+                    
+                    composite_buffer = asyncio.run(composite_dealership_template(
+                        raw_image_bytes=raw_bg_bytes,
+                        template_record=template_record,
+                        layout_metadata=layout_metadata,
+                        assets_dir=ASSETS_DIR,
+                        brand_logo_path=brand_logo_path,
+                        brand_logo_config=brand_logo_config,
+                        headline_text=headline_text,
+                        subheadline_text=subheadline_text,
+                        offer_text=offer_text,
+                        dealership_info=dealership_info,
+                        brand_name=brand_name_str,
+                        logo_record=logo_record
+                    ))
+                    
+                    final_path = os.path.join(FINAL_OUTPUT_DIR, local_filename)
+                    with open(final_path, "wb") as f:
+                        f.write(composite_buffer.read())
+                    
+                    saved_url = f"/static/outputs/final/{local_filename}"
+                    logger.info(f"Composited and saved final branded image to {final_path}")
+                except Exception as comp_err:
+                    logger.error(f"Failed background composition: {comp_err}. Falling back to copy of raw background.")
+                    import shutil
+                    final_path = os.path.join(FINAL_OUTPUT_DIR, local_filename)
+                    shutil.copy(local_path, final_path)
+                    saved_url = f"/static/outputs/final/{local_filename}"
+            else:
+                import shutil
+                final_path = os.path.join(FINAL_OUTPUT_DIR, local_filename)
+                shutil.copy(local_path, final_path)
+                saved_url = f"/static/outputs/final/{local_filename}"
         else:
             saved_url = image_url
     except Exception as e:
@@ -510,30 +622,58 @@ def generate_image_celery(
     active_models = []
     model_colors = {}
     layout_meta = None
+    template_record = None
+    brand_record = None
+    client_record = None
+    task_record = None
     
     try:
-        from database import Dealership, Brand, Template
-        with sync_session() as session:
-            client = session.query(Dealership).filter(
-                Dealership.id == int(client_id) if isinstance(client_id, int) or client_id.isdigit() else Dealership.id == client_id
-            ).first()
-            if client:
-                brand = session.query(Brand).filter(Brand.id == client.brand_id).first()
-                brand_name = brand.name if brand else "Unknown"
-                active_models = client.active_models or []
-                model_colors = client.model_colors or {}
-                
-                # Fetch active template layout metadata
-                active_templates = session.query(Template).filter(
-                    Template.dealership_code == client.code,
-                    Template.status == "active"
-                ).all()
-                template = resolve_best_branding_template(active_templates)
-                if template:
-                    layout_meta = parse_layout_metadata(template.layout_metadata)
-                    aspect_ratio = getattr(template, "aspect_ratio", "4:5") or "4:5"
+        # 1. Fetch Dealership
+        d_doc = None
+        try:
+            d_doc = sync_db.dealerships.find_one({"_id": ObjectId(client_id)})
+        except Exception:
+            pass
+        if not d_doc:
+            d_doc = sync_db.dealerships.find_one({"code": client_id})
+        client_record = doc_to_model(d_doc, Dealership) if d_doc else None
+
+        # 2. Fetch Task
+        t_doc = None
+        try:
+            t_doc = sync_db.tasks.find_one({"_id": ObjectId(task_id)})
+        except Exception:
+            pass
+        if not t_doc:
+            t_doc = sync_db.tasks.find_one({"_id": task_id})
+        task_record = doc_to_model(t_doc, Task) if t_doc else None
+
+        if client_record:
+            # 3. Fetch Brand
+            b_id = client_record.brand_id
+            b_doc = None
+            try:
+                b_doc = sync_db.brands.find_one({"_id": ObjectId(b_id)})
+            except Exception:
+                pass
+            if not b_doc:
+                b_doc = sync_db.brands.find_one({"_id": b_id})
+            brand_record = doc_to_model(b_doc, Brand) if b_doc else None
+            brand_name = brand_record.name if brand_record else "Unknown"
+            active_models = client_record.active_models or []
+            model_colors = client_record.model_colors or {}
+            
+            # 4. Fetch Active Templates
+            tpls_cursor = sync_db.templates.find({"dealership_code": client_record.code, "status": "active"})
+            active_templates = [doc_to_model(t, Template) for t in tpls_cursor]
+            template_record = resolve_best_branding_template(active_templates)
+            logo_record = next((t for t in active_templates if "logo" in t.name.lower()), None)
+            if template_record:
+                layout_meta = parse_layout_metadata(template_record.layout_metadata)
+                aspect_ratio = getattr(template_record, "aspect_ratio", "4:5") or "4:5"
     except Exception as db_err:
         logger.error(f"Worker database query failed: {db_err}")
+        logo_record = None
         
     if not layout_meta:
         logger.info(f"Using fallback layout metadata for brand {brand_name}")
@@ -546,7 +686,14 @@ def generate_image_celery(
         update_task_state(task_id, "Failed")
         return {"status": "Failed", "task_id": task_id}
         
-    saved_url = download_and_save_locally(task_id, image_url, base64_image, model, brand_name, active_models, model_colors)
+    saved_url = download_and_save_locally(
+        task_id, image_url, base64_image, model, brand_name, active_models, model_colors,
+        template_record=template_record,
+        brand_record=brand_record,
+        dealership_record=client_record,
+        task_record=task_record,
+        logo_record=logo_record
+    )
     update_task_state(task_id, "Completed", saved_url, final_prompt=blended_prompt)
     
     return {"status": "Completed", "task_id": task_id, "result_url": saved_url}
@@ -569,30 +716,58 @@ def execute_generate_image_sync(
     active_models = []
     model_colors = {}
     layout_meta = None
+    template_record = None
+    brand_record = None
+    client_record = None
+    task_record = None
     
     try:
-        from database import Dealership, Brand, Template
-        with sync_session() as session:
-            client = session.query(Dealership).filter(
-                Dealership.id == int(client_id) if isinstance(client_id, int) or client_id.isdigit() else Dealership.id == client_id
-            ).first()
-            if client:
-                brand = session.query(Brand).filter(Brand.id == client.brand_id).first()
-                brand_name = brand.name if brand else "Unknown"
-                active_models = client.active_models or []
-                model_colors = client.model_colors or {}
-                
-                # Fetch active template layout metadata
-                active_templates = session.query(Template).filter(
-                    Template.dealership_code == client.code,
-                    Template.status == "active"
-                ).all()
-                template = resolve_best_branding_template(active_templates)
-                if template:
-                    layout_meta = parse_layout_metadata(template.layout_metadata)
-                    aspect_ratio = getattr(template, "aspect_ratio", "4:5") or "4:5"
+        # 1. Fetch Dealership
+        d_doc = None
+        try:
+            d_doc = sync_db.dealerships.find_one({"_id": ObjectId(client_id)})
+        except Exception:
+            pass
+        if not d_doc:
+            d_doc = sync_db.dealerships.find_one({"code": client_id})
+        client_record = doc_to_model(d_doc, Dealership) if d_doc else None
+
+        # 2. Fetch Task
+        t_doc = None
+        try:
+            t_doc = sync_db.tasks.find_one({"_id": ObjectId(task_id)})
+        except Exception:
+            pass
+        if not t_doc:
+            t_doc = sync_db.tasks.find_one({"_id": task_id})
+        task_record = doc_to_model(t_doc, Task) if t_doc else None
+
+        if client_record:
+            # 3. Fetch Brand
+            b_id = client_record.brand_id
+            b_doc = None
+            try:
+                b_doc = sync_db.brands.find_one({"_id": ObjectId(b_id)})
+            except Exception:
+                pass
+            if not b_doc:
+                b_doc = sync_db.brands.find_one({"_id": b_id})
+            brand_record = doc_to_model(b_doc, Brand) if b_doc else None
+            brand_name = brand_record.name if brand_record else "Unknown"
+            active_models = client_record.active_models or []
+            model_colors = client_record.model_colors or {}
+            
+            # 4. Fetch Active Templates
+            tpls_cursor = sync_db.templates.find({"dealership_code": client_record.code, "status": "active"})
+            active_templates = [doc_to_model(t, Template) for t in tpls_cursor]
+            template_record = resolve_best_branding_template(active_templates)
+            logo_record = next((t for t in active_templates if "logo" in t.name.lower()), None)
+            if template_record:
+                layout_meta = parse_layout_metadata(template_record.layout_metadata)
+                aspect_ratio = getattr(template_record, "aspect_ratio", "4:5") or "4:5"
     except Exception as db_err:
         logger.error(f"Worker database query failed: {db_err}")
+        logo_record = None
         
     if not layout_meta:
         logger.info(f"Using fallback layout metadata for brand {brand_name}")
@@ -605,7 +780,14 @@ def execute_generate_image_sync(
         update_task_state(task_id, "Failed")
         return {"status": "Failed", "task_id": task_id}
         
-    saved_url = download_and_save_locally(task_id, image_url, base64_image, model, brand_name, active_models, model_colors)
+    saved_url = download_and_save_locally(
+        task_id, image_url, base64_image, model, brand_name, active_models, model_colors,
+        template_record=template_record,
+        brand_record=brand_record,
+        dealership_record=client_record,
+        task_record=task_record,
+        logo_record=logo_record
+    )
     update_task_state(task_id, "Completed", saved_url, final_prompt=blended_prompt)
     
     return {"status": "Completed", "task_id": task_id, "result_url": saved_url}

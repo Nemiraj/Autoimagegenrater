@@ -14,9 +14,9 @@ export default function BrandAssetManager({
   const [selectedBrand, setSelectedBrand] = useState(null);
   
   // Placement Control States
-  const [position, setPosition] = useState('top-right');
+  const [position, setPosition] = useState('top-left');
   const [scaleNum, setScaleNum] = useState(24); // slider mapping to w-24, w-16, etc.
-  const [marginX, setMarginX] = useState('right-6');
+  const [marginX, setMarginX] = useState('left-6');
   const [marginY, setMarginY] = useState('top-6');
   
   const [logoUrl, setLogoUrl] = useState('');
@@ -48,7 +48,7 @@ export default function BrandAssetManager({
       setBrands(data);
       if (data.length > 0) {
         // Use activeBrandId if provided, otherwise default to first brand
-        const defaultId = activeBrandId ? activeBrandId.toString() : data[0].id.toString();
+        const defaultId = activeBrandId ? activeBrandId.toString() : (data[0]._id || data[0].id || '').toString();
         setSelectedBrandId(defaultId);
       }
     } catch (err) {
@@ -61,18 +61,18 @@ export default function BrandAssetManager({
 
   // Sync selected brand details
   useEffect(() => {
-    const brand = brands.find(b => b.id.toString() === selectedBrandId);
+    const brand = brands.find(b => b && (b._id || b.id)?.toString() === selectedBrandId?.toString());
     setSelectedBrand(brand || null);
     if (brand) {
       setLogoUrl(brand.logo_url || '');
       const config = brand.logo_config || {
-        position: 'top-right',
+        position: 'top-left',
         scale: 'w-24',
-        marginX: 'right-6',
+        marginX: 'left-6',
         marginY: 'top-6'
       };
-      setPosition(config.position || 'top-right');
-      setMarginX(config.marginX || 'right-6');
+      setPosition(config.position || 'top-left');
+      setMarginX(config.marginX || 'left-6');
       setMarginY(config.marginY || 'top-6');
       
       // Try to parse scale string (e.g. 'w-24') into number
@@ -133,7 +133,7 @@ export default function BrandAssetManager({
     setError(null);
     setSuccessMsg('');
     try {
-      const res = await fetch(`${API_BASE_URL}/api/brands/${selectedBrand.id}/upload-logo`, {
+      const res = await fetch(`${API_BASE_URL}/api/brands/${selectedBrand._id || selectedBrand.id}/upload-logo`, {
         method: 'POST',
         body: formData
       });
@@ -146,7 +146,7 @@ export default function BrandAssetManager({
       setSuccessMsg('Logo uploaded successfully!');
       
       // Update local brand state
-      setBrands(prev => prev.map(b => b.id === selectedBrand.id ? { ...b, logo_url: data.logo_url } : b));
+      setBrands(prev => prev.map(b => (b._id || b.id) === (selectedBrand._id || selectedBrand.id) ? { ...b, logo_url: data.logo_url } : b));
     } catch (err) {
       console.error(err);
       setError(err.message || 'Failed to upload logo image.');
@@ -171,7 +171,7 @@ export default function BrandAssetManager({
     };
 
     try {
-      const res = await fetch(`${API_BASE_URL}/api/brands/${selectedBrand.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/brands/${selectedBrand._id || selectedBrand.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -186,7 +186,7 @@ export default function BrandAssetManager({
       setSuccessMsg('Brand assets saved successfully!');
       
       // Update local brands state
-      setBrands(prev => prev.map(b => b.id === selectedBrand.id ? { ...b, logo_config: logoConfig, logo_url: logoUrl } : b));
+      setBrands(prev => prev.map(b => (b._id || b.id) === (selectedBrand._id || selectedBrand.id) ? { ...b, logo_config: logoConfig, logo_url: logoUrl } : b));
     } catch (err) {
       console.error(err);
       setError('Failed to save configuration.');
@@ -284,40 +284,7 @@ export default function BrandAssetManager({
           </div>
         </div>
 
-        {/* Placement Controls */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-          <div className="form-group flex flex-col gap-1.5">
-            <label className="form-label" style={{ fontSize: '0.75rem', marginBottom: 0 }}>Logo Position</label>
-            <select
-              value={position}
-              onChange={(e) => handlePositionChange(e.target.value)}
-              className="form-control"
-              style={{ padding: '8px 12px', fontSize: '0.8rem' }}
-            >
-              <option value="top-left">Top-Left</option>
-              <option value="top-right">Top-Right</option>
-              <option value="center-top">Center-Top</option>
-            </select>
-          </div>
 
-          <div className="form-group flex flex-col gap-1.5">
-            <label className="form-label" style={{ fontSize: '0.75rem', marginBottom: 0 }}>Logo Width (Scale)</label>
-            <div className="flex items-center gap-3" style={{ height: '38px' }}>
-              <input
-                type="range"
-                min={12}
-                max={48}
-                step={4}
-                value={scaleNum}
-                onChange={(e) => setScaleNum(parseInt(e.target.value, 10))}
-                className="w-full accent-[hsl(var(--primary))]"
-              />
-              <span className="text-xs font-mono w-10 shrink-0 text-[hsl(var(--text-secondary))]">
-                w-{scaleNum}
-              </span>
-            </div>
-          </div>
-        </div>
 
         {/* Save Configuration */}
         <button
@@ -383,21 +350,30 @@ export default function BrandAssetManager({
         {/* Left Side: Controls Form */}
         <div className="flex flex-col gap-6">
           {/* Brand Selector */}
-          <div className="form-group flex flex-col gap-2">
-            <label className="form-label">Select Brand to Configure</label>
-            <select
-              value={selectedBrandId}
-              onChange={(e) => setSelectedBrandId(e.target.value)}
-              className="form-control"
-              style={{ padding: '12px' }}
-            >
-              {brands.map(b => (
-                <option key={b.id} value={b.id}>
-                  {b.name} ({b.code_prefix})
-                </option>
-              ))}
-            </select>
-          </div>
+          {!inline ? (
+            <div className="form-group flex flex-col gap-2">
+              <label className="form-label">Select Brand to Configure</label>
+              <select
+                value={selectedBrandId}
+                onChange={(e) => setSelectedBrandId(e.target.value)}
+                className="form-control"
+                style={{ padding: '12px' }}
+              >
+                {brands.map((b, idx) => (
+                  <option key={b._id || b.id || idx} value={b._id || b.id}>
+                    {b.name} ({b.code_prefix})
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <div className="form-group flex flex-col gap-2">
+              <label className="form-label">Configuring Brand</label>
+              <div style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: 'var(--radius-sm)', fontSize: '0.85rem', fontWeight: 700, color: '#fff' }}>
+                {selectedBrand ? `${selectedBrand.name} (${selectedBrand.code_prefix})` : 'Loading...'}
+              </div>
+            </div>
+          )}
 
           {selectedBrand && (
             <>

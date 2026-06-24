@@ -332,7 +332,7 @@ export default function Dashboard() {
 
   const handleDownloadZip = () => {
     if (!campaignId) return;
-    const overlayId = selectedOverlayId || (bulkDealership ? bulkDealership.id : '');
+    const overlayId = selectedOverlayId || (bulkDealership ? bulkDealership._id : '');
     const url = overlayId 
       ? `${API_BASE_URL}/download-zip/${campaignId}?dealership_id=${overlayId}`
       : `${API_BASE_URL}/download-zip/${campaignId}`;
@@ -357,8 +357,8 @@ export default function Dashboard() {
   ];
 
   const handleInlineBrandConfigChange = (brandId, newConfig) => {
-    setBrands(prev => prev.map(b => b.id === brandId ? { ...b, logo_config: newConfig } : b));
-    if (selectedBrand && selectedBrand.id === brandId) {
+    setBrands(prev => prev.map(b => b._id === brandId ? { ...b, logo_config: newConfig } : b));
+    if (selectedBrand && selectedBrand._id === brandId) {
       setSelectedBrand(prev => ({ ...prev, logo_config: newConfig }));
     }
     setDealerships(prev => prev.map(d => {
@@ -376,8 +376,8 @@ export default function Dashboard() {
   };
 
   const handleInlineBrandLogoChange = (brandId, newLogoUrl) => {
-    setBrands(prev => prev.map(b => b.id === brandId ? { ...b, logo_url: newLogoUrl } : b));
-    if (selectedBrand && selectedBrand.id === brandId) {
+    setBrands(prev => prev.map(b => b._id === brandId ? { ...b, logo_url: newLogoUrl } : b));
+    if (selectedBrand && selectedBrand._id === brandId) {
       setSelectedBrand(prev => ({ ...prev, logo_url: newLogoUrl }));
     }
     setDealerships(prev => prev.map(d => {
@@ -406,7 +406,7 @@ export default function Dashboard() {
       if (overlayId) {
         const payload = {
           base_image_url: absoluteImageUrl,
-          dealership_id: parseInt(overlayId)
+          dealership_id: String(overlayId)
         };
         response = await fetch(`${API_BASE_URL}/api/images/merge-on-demand`, {
           method: 'POST',
@@ -418,11 +418,11 @@ export default function Dashboard() {
       } else {
         const dealerCode = activeImage.dealershipCode;
         if (!dealerCode) {
-          const bulkId = bulkDealership ? bulkDealership.id : null;
+          const bulkId = bulkDealership ? bulkDealership._id : null;
           if (bulkId) {
             const payload = {
               base_image_url: absoluteImageUrl,
-              dealership_id: parseInt(bulkId)
+              dealership_id: String(bulkId)
             };
             response = await fetch(`${API_BASE_URL}/api/images/merge-on-demand`, {
               method: 'POST',
@@ -471,7 +471,9 @@ export default function Dashboard() {
     }
   };
 
-  const selectedOverlayDealer = dealerships.find(d => d.id.toString() === selectedOverlayId.toString());
+  const selectedOverlayDealer = (dealerships && selectedOverlayId)
+    ? dealerships.find(d => d && (d._id || d.id)?.toString() === selectedOverlayId.toString())
+    : null;
 
   return (
     <div style={{ 
@@ -563,7 +565,7 @@ export default function Dashboard() {
         
         <>
             {/* STATE 1: LAUNCHPAD */}
-            {viewState === 'launchpad' && (
+            {currentTab === 'campaign-studio' && viewState === 'launchpad' && (
           <div className="console-grid animate-fade-in-up">
             
             {/* LEFT COLUMN: INTERACTIVE FORM */}
@@ -632,11 +634,11 @@ export default function Dashboard() {
                 ) : (
                   <>
                     <div key={brandPageIndex} className={`brand-grid slide-${slideDirection}`}>
-                      {currentBrands.map(b => {
-                        const isSelected = selectedBrand && selectedBrand.id === b.id;
+                      {currentBrands.map((b, idx) => {
+                        const isSelected = selectedBrand && (selectedBrand._id || selectedBrand.id) === (b._id || b.id);
                         return (
                           <button
-                            key={b.id}
+                            key={b._id || b.id || idx}
                             type="button"
                             onClick={() => setSelectedBrand(b)}
                             className={`brand-btn ${isSelected ? 'active' : ''}`}
@@ -694,15 +696,15 @@ export default function Dashboard() {
                   </div>
                 ) : dealerships.length > 0 ? (
                   <select
-                    value={selectedDealership ? selectedDealership.id : ''}
+                    value={selectedDealership ? selectedDealership._id : ''}
                     onChange={(e) => {
-                      const d = dealerships.find(item => item.id.toString() === e.target.value);
+                      const d = dealerships.find(item => item && (item._id || item.id)?.toString() === e.target.value?.toString());
                       setSelectedDealership(d);
                     }}
                     className="form-control w-full bg-[hsl(var(--bg-tertiary))] text-[hsl(var(--text-primary))] border border-[hsl(var(--border-color))] p-3 rounded-lg focus:border-[hsl(var(--primary))] outline-none text-sm"
                   >
                     {dealerships.map(d => (
-                      <option key={d.id} value={d.id}>
+                      <option key={d._id} value={d._id}>
                         {d.name} ({d.location})
                       </option>
                     ))}
@@ -837,7 +839,7 @@ export default function Dashboard() {
                         <div>
                           <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))', display: 'block', marginBottom: '6px' }}>Available Models</span>
                           <div className="model-pill-grid">
-                            {clients.find(c => c.id.toString() === selectedClientId.toString() || c.code === selectedClientId)?.active_models.map(m => (
+                            {clients.find(c => c && ((c._id || c.id)?.toString() === selectedClientId?.toString() || c.code === selectedClientId))?.active_models.map(m => (
                               <span key={m} className="model-pill">{m}</span>
                             ))}
                           </div>
@@ -846,7 +848,7 @@ export default function Dashboard() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
                           <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-muted))' }}>Supported Powertrains</span>
                           <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: 'var(--radius-full)' }}>
-                            {clients.find(c => c.id.toString() === selectedClientId.toString() || c.code === selectedClientId)?.powertrains.join(' / ')}
+                            {clients.find(c => c && ((c._id || c.id)?.toString() === selectedClientId?.toString() || c.code === selectedClientId))?.powertrains.join(' / ')}
                           </span>
                         </div>
                       </div>
@@ -925,7 +927,7 @@ export default function Dashboard() {
         ) }
 
         {/* STATE 2: LOADING PROGRESS STATE */}
-        {viewState === 'loading' && campaignProgress && (
+        {currentTab === 'campaign-studio' && viewState === 'loading' && campaignProgress && (
           <div className="glass-panel animate-fade-in-up" style={{
             maxWidth: '500px',
             width: '100%',
@@ -1014,7 +1016,7 @@ export default function Dashboard() {
         )}
 
         {/* STATE 3: DELIVERY GALLERY */}
-        {viewState === 'gallery' && campaignProgress && (
+        {currentTab === 'campaign-studio' && viewState === 'gallery' && campaignProgress && (
           <div className="animate-fade-in-up" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '32px' }}>
             
             {/* Top Action Panel */}
@@ -1045,9 +1047,9 @@ export default function Dashboard() {
                     Bulk Dealership Overlay
                   </label>
                   <select
-                    value={bulkDealership ? bulkDealership.id : ''}
+                    value={bulkDealership ? bulkDealership._id : ''}
                     onChange={(e) => {
-                      const d = dealerships.find(item => item.id.toString() === e.target.value);
+                      const d = dealerships.find(item => item && (item._id || item.id)?.toString() === e.target.value?.toString());
                       setBulkDealership(d);
                     }}
                     className="form-control"
@@ -1055,7 +1057,7 @@ export default function Dashboard() {
                   >
                     <option value="">-- No Overlay / Default --</option>
                     {dealerships.map(d => (
-                      <option key={d.id} value={d.id}>
+                      <option key={d._id} value={d._id}>
                         {d.name} ({d.location})
                       </option>
                     ))}
@@ -1186,7 +1188,7 @@ export default function Dashboard() {
                 >
                   <option value="">-- No Overlay (Raw AI) --</option>
                   {dealerships.map(d => (
-                    <option key={d.id} value={d.id}>
+                    <option key={d._id} value={d._id}>
                       {d.name} ({d.location})
                     </option>
                   ))}
@@ -1196,7 +1198,7 @@ export default function Dashboard() {
               {selectedOverlayDealer && (
                 <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '20px' }}>
                   <BrandAssetManager
-                    activeBrandId={selectedOverlayDealer.brand_id || selectedOverlayDealer.brand?.id}
+                    activeBrandId={selectedOverlayDealer.brand_id || selectedOverlayDealer.brand?._id}
                     inline={true}
                     onConfigChange={(newConfig) => handleInlineBrandConfigChange(selectedOverlayDealer.brand_id, newConfig)}
                     onLogoUrlChange={(newLogoUrl) => handleInlineBrandLogoChange(selectedOverlayDealer.brand_id, newLogoUrl)}
@@ -1278,7 +1280,9 @@ export default function Dashboard() {
                           
                           <div className="results-grid">
                             {festivalImages.map((img, idx) => {
-                              const selectedOverlayDealer = dealerships.find(d => d.id.toString() === selectedOverlayId.toString());
+                              const selectedOverlayDealer = (dealerships && selectedOverlayId)
+                                ? dealerships.find(d => d && (d._id || d.id)?.toString() === selectedOverlayId.toString())
+                                : null;
                               const overlayTemplateUrl = selectedOverlayDealer ? selectedOverlayDealer.templateUrl : null;
                               const overlayTemplateUrlLight = selectedOverlayDealer ? selectedOverlayDealer.templateUrlLight : null;
                               const overlayTemplateUrlDark = selectedOverlayDealer ? selectedOverlayDealer.templateUrlDark : null;
@@ -1337,6 +1341,10 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
+        )}
+        
+        {currentTab === 'template-onboarding' && (
+          <TemplateOnboardingPanel dealerships={dealerships} API_BASE_URL={API_BASE_URL} />
         )}
       </>
 
@@ -1613,96 +1621,115 @@ export default function Dashboard() {
                 >
                   {baseImgUrl ? (
                     <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-                      {/* Layer 0 (Full Background AI Image) */}
-                      <img
-                        src={baseImgUrl}
-                        alt=""
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover'
-                        }}
-                      />
-                      
-                      {/* Layer 1 (Base AI Image) */}
-                      <img
-                        src={baseImgUrl}
-                        alt={activeLightboxImage.festival_name}
-                        style={safeStyles}
-                      />
-                      
-                      {/* Layer 2: Modular Overlay / Legacy Overlay Fallback */}
-                      {brand && footerUrl ? (
-                        <>
-                          {/* Layer 2a (The Footer): local dealership address bar */}
-                          {footerUrl && (
-                            <img
-                              src={footerUrl.startsWith('http') ? footerUrl : `${API_BASE_URL}${footerUrl}`}
-                              alt="Dealership Footer"
-                              className="absolute bottom-0 w-full h-auto object-contain"
-                              style={{
-                                zIndex: 10,
-                                pointerEvents: 'none'
-                              }}
-                              crossOrigin="anonymous"
-                            />
-                          )}
-
-                          {/* Layer 2b (The Brand Logo): brand configuration logo */}
-                          {brand.masterLogoUrl && (
-                            <img
-                              src={brand.masterLogoUrl.startsWith('http') ? brand.masterLogoUrl : `${API_BASE_URL}${brand.masterLogoUrl}`}
-                              alt="Brand Logo"
-                              className={`absolute ${(brand.logoConfig?.marginY) || 'top-6'} ${(brand.logoConfig?.marginX) || 'right-6'} ${(brand.logoConfig?.scale) || 'w-16 md:w-24'} object-contain`}
-                              style={{
-                                zIndex: 11,
-                                pointerEvents: 'none'
-                              }}
-                              crossOrigin="anonymous"
-                            />
-                          )}
-                        </>
+                      {!selectedOverlayId ? (
+                        /* Pre-composed final image directly from backend */
+                        <img
+                          src={baseImgUrl}
+                          alt={activeLightboxImage.festival_name}
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover'
+                          }}
+                        />
                       ) : (
+                        /* Dynamic overlay view based on raw background image */
                         <>
-                          {/* Legacy single-image template overlay */}
-                          {selectedOverlayId && resolvedTemplateUrl && (
-                            <img
-                              src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `${API_BASE_URL}${resolvedTemplateUrl}`}
-                              alt="Dealership Template Overlay"
-                              style={{
-                                position: 'absolute',
-                                top: 0,
-                                left: 0,
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'fill',
-                                pointerEvents: 'none',
-                                zIndex: 10
-                              }}
-                              crossOrigin="anonymous"
-                            />
-                          )}
+                          {/* Layer 0 (Full Background AI Image) */}
+                          <img
+                            src={baseImgUrl.replace('/final/', '/')}
+                            alt=""
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              left: 0,
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover'
+                            }}
+                          />
                           
-                          {/* Fallback Template Overlay (if selectedOverlayId is not active) */}
-                          {!selectedOverlayId && resolvedTemplateUrl && (
-                            <img
-                              src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `${API_BASE_URL}${resolvedTemplateUrl}`}
-                              alt="Dealership Template Overlay"
-                              style={{
-                                position: 'absolute',
-                                top: 0,
-                                left: 0,
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'fill',
-                                pointerEvents: 'none',
-                                zIndex: 1
-                              }}
-                              crossOrigin="anonymous"
-                            />
+                          {/* Layer 1 (Base AI Image) */}
+                          <img
+                            src={baseImgUrl.replace('/final/', '/')}
+                            alt={activeLightboxImage.festival_name}
+                            style={safeStyles}
+                          />
+                          
+                          {/* Layer 2: Modular Overlay / Legacy Overlay Fallback */}
+                          {brand && footerUrl ? (
+                            <>
+                              {/* Layer 2a (The Footer): local dealership address bar */}
+                              {footerUrl && (
+                                <img
+                                  src={footerUrl.startsWith('http') ? footerUrl : `${API_BASE_URL}${footerUrl}`}
+                                  alt="Dealership Footer"
+                                  className="absolute bottom-0 w-full h-auto object-contain"
+                                  style={{
+                                    zIndex: 10,
+                                    pointerEvents: 'none'
+                                  }}
+                                  crossOrigin="anonymous"
+                                />
+                              )}
+
+                              {/* Layer 2b (The Brand Logo): brand configuration logo */}
+                              {brand.masterLogoUrl && (
+                                <img
+                                  src={brand.masterLogoUrl.startsWith('http') ? brand.masterLogoUrl : `${API_BASE_URL}${brand.masterLogoUrl}`}
+                                  alt="Brand Logo"
+                                  className={`absolute ${(brand.logoConfig?.marginY) || 'top-6'} ${(brand.logoConfig?.marginX) || 'left-6'} ${(brand.logoConfig?.scale) || 'w-16 md:w-24'} object-contain`}
+                                  style={{
+                                    zIndex: 11,
+                                    pointerEvents: 'none'
+                                  }}
+                                  crossOrigin="anonymous"
+                                />
+                              )}
+                            </>
+                          ) : (
+                            <>
+                              {/* Legacy single-image template overlay */}
+                              {selectedOverlayId && resolvedTemplateUrl && (
+                                <img
+                                  src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `${API_BASE_URL}${resolvedTemplateUrl}`}
+                                  alt="Dealership Template Overlay"
+                                  style={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: 0,
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'fill',
+                                    pointerEvents: 'none',
+                                    zIndex: 10
+                                  }}
+                                  crossOrigin="anonymous"
+                                />
+                              )}
+                              
+                              {/* Fallback Template Overlay (if selectedOverlayId is not active) */}
+                              {!selectedOverlayId && resolvedTemplateUrl && (
+                                <img
+                                  src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `${API_BASE_URL}${resolvedTemplateUrl}`}
+                                  alt="Dealership Template Overlay"
+                                  style={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: 0,
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'fill',
+                                    pointerEvents: 'none',
+                                    zIndex: 1
+                                  }}
+                                  crossOrigin="anonymous"
+                                />
+                              )}
+                            </>
                           )}
                         </>
                       )}
@@ -1778,6 +1805,334 @@ export default function Dashboard() {
           opacity: 1 !important;
         }
       `}</style>
+    </div>
+  );
+}
+
+function TemplateOnboardingPanel({ dealerships, API_BASE_URL }) {
+  const [selectedDealerId, setSelectedDealerId] = useState('');
+  const [templateName, setTemplateName] = useState('');
+  const [aspectRatio, setAspectRatio] = useState('4:5');
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [resolvedTemplate, setResolvedTemplate] = useState(null);
+  const [error, setError] = useState(null);
+  const [dragActive, setDragActive] = useState(false);
+
+  useEffect(() => {
+    if (dealerships && dealerships.length > 0) {
+      setSelectedDealerId((dealerships[0]._id || dealerships[0].id)?.toString());
+      setTemplateName(`${dealerships[0].name} Corporate Template`);
+    }
+  }, [dealerships]);
+
+  const handleDealerChange = (e) => {
+    setSelectedDealerId(e.target.value);
+    const dealer = dealerships.find(d => d && (d._id || d.id)?.toString() === e.target.value?.toString());
+    if (dealer) {
+      setTemplateName(`${dealer.name} Corporate Template`);
+    }
+  };
+
+  const handleDrag = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      setSelectedFile(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setSelectedFile(e.target.files[0]);
+    }
+  };
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+    if (!selectedDealerId || !selectedFile) {
+      setError("Please select a dealership showroom and choose a file first.");
+      return;
+    }
+    setUploading(true);
+    setError(null);
+    setResolvedTemplate(null);
+
+    const dealer = dealerships.find(d => d && (d._id || d.id)?.toString() === selectedDealerId?.toString());
+    if (!dealer) {
+      setError("Selected dealership is invalid.");
+      setUploading(false);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    try {
+      const url = `${API_BASE_URL}/api/templates/upload?dealership_code=${encodeURIComponent(dealer.code)}&name=${encodeURIComponent(templateName)}&aspect_ratio=${encodeURIComponent(aspectRatio)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        body: formData
+      });
+
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.detail || "Template onboarding analysis failed.");
+      }
+
+      const data = await res.json();
+      setResolvedTemplate(data.template);
+    } catch (err) {
+      console.error(err);
+      setError(err.message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const getOverlayStyle = (box, color, name) => {
+    if (!resolvedTemplate || !box) return {};
+    const cw = resolvedTemplate.canvas_width;
+    const ch = resolvedTemplate.canvas_height;
+    return {
+      position: 'absolute',
+      left: `${(box.x / cw) * 100}%`,
+      top: `${(box.y / ch) * 100}%`,
+      width: `${(box.w / cw) * 100}%`,
+      height: `${(box.h / ch) * 100}%`,
+      border: `2px dashed ${color}`,
+      backgroundColor: `${color}1A`,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+      zIndex: 10
+    };
+  };
+
+  return (
+    <div className="console-grid animate-fade-in-up" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+      {/* Upload settings block */}
+      <div className="glass-panel" style={{ padding: '36px', display: 'flex', flexDirection: 'column', gap: '24px', borderTop: '2.5px solid hsl(var(--primary))' }}>
+        <div>
+          <span className="header-badge" style={{ marginBottom: '12px' }}>
+            <Layers className="w-3.5 h-3.5" /> Template Onboarding System
+          </span>
+          <h2 className="title-gradient" style={{ fontSize: '1.8rem', fontWeight: 800, margin: '8px 0 0 0' }}>
+            Onboard Layout
+          </h2>
+          <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', marginTop: '8px', lineHeight: '1.4' }}>
+            Upload a transparent PSD or PNG banner design. The layout analyzer automatically parses overlay safe zones.
+          </p>
+        </div>
+
+        {error && (
+          <div className="alert-banner alert-banner-error" style={{ fontSize: '0.78rem' }}>
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="form-group flex flex-col gap-2">
+            <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 700 }}>Select Dealership Showroom</label>
+            <select
+              value={selectedDealerId}
+              onChange={handleDealerChange}
+              className="form-control"
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
+            >
+              {dealerships.map(d => (
+                <option key={d._id} value={d._id} style={{ background: '#0a0d1a', color: '#fff' }}>
+                  {d.name} ({d.location})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group flex flex-col gap-2">
+            <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 700 }}>Template Layout Name</label>
+            <input
+              type="text"
+              value={templateName}
+              onChange={(e) => setTemplateName(e.target.value)}
+              className="form-control"
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
+              required
+            />
+          </div>
+
+          <div className="form-group flex flex-col gap-2">
+            <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 700 }}>Canvas Aspect Ratio</label>
+            <select
+              value={aspectRatio}
+              onChange={(e) => setAspectRatio(e.target.value)}
+              className="form-control"
+              style={{ width: '100%', padding: '10px', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
+            >
+              <option value="4:5" style={{ background: '#0a0d1a', color: '#fff' }}>4:5 Portrait (Recommended)</option>
+              <option value="1:1" style={{ background: '#0a0d1a', color: '#fff' }}>1:1 Square</option>
+              <option value="16:9" style={{ background: '#0a0d1a', color: '#fff' }}>16:9 Landscape</option>
+              <option value="9:16" style={{ background: '#0a0d1a', color: '#fff' }}>9:16 Stories</option>
+            </select>
+          </div>
+
+          {/* Drag & drop file area */}
+          <div 
+            className={`file-dropzone ${dragActive ? 'active' : ''} ${selectedFile ? 'has-file' : ''}`}
+            onDragEnter={handleDrag}
+            onDragOver={handleDrag}
+            onDragLeave={handleDrag}
+            onDrop={handleDrop}
+            style={{
+              border: '2px dashed rgba(255,255,255,0.15)',
+              borderRadius: 'var(--radius-md)',
+              padding: '40px 20px',
+              textAlign: 'center',
+              background: dragActive ? 'rgba(59,130,246,0.05)' : 'rgba(255,255,255,0.01)',
+              cursor: 'pointer',
+              position: 'relative',
+              transition: 'all 0.3s ease'
+            }}
+            onClick={() => document.getElementById('template-file-input').click()}
+          >
+            <input
+              id="template-file-input"
+              type="file"
+              accept=".png,.psd"
+              onChange={handleFileChange}
+              style={{ display: 'none' }}
+            />
+            {selectedFile ? (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                <Layers className="w-10 h-10 text-emerald-400" />
+                <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{selectedFile.name}</span>
+                <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-secondary))' }}>
+                  {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB &bull; Click to replace file
+                </span>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                <Layers className="w-10 h-10 text-slate-400" />
+                <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Drag and drop design template here</span>
+                <span style={{ fontSize: '0.7rem', color: 'hsl(var(--text-secondary))' }}>
+                  Accepts transparent PNG or layered PSD formats
+                </span>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={uploading || !selectedFile}
+            className="btn btn-primary"
+            style={{ width: '100%', padding: '12px', fontSize: '0.9rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', cursor: (uploading || !selectedFile) ? 'not-allowed' : 'pointer' }}
+          >
+            {uploading ? (
+              <>
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
+                <span>Analyzing template...</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4.5 h-4.5" />
+                <span>Onboard and Extract Coordinates</span>
+              </>
+            )}
+          </button>
+        </form>
+      </div>
+
+      {/* Coordinate Preview block */}
+      <div className="glass-panel flex flex-col gap-6" style={{ padding: '36px', borderTop: '2.5px solid hsl(var(--secondary))', minHeight: '100%' }}>
+        <div>
+          <h3 className="title-gradient" style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0 }}>
+            Layout Coordinate Bounds
+          </h3>
+          <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', marginTop: '4px' }}>
+            Visual projection of the automatically extracted boundaries.
+          </p>
+        </div>
+
+        {resolvedTemplate ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            {/* Visual canvas preview with CSS overlays */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{
+                position: 'relative',
+                width: '100%',
+                maxWidth: '380px',
+                aspectRatio: resolvedTemplate.aspect_ratio === '16:9' ? '16/9' : (resolvedTemplate.aspect_ratio === '4:5' ? '4/5' : '1/1'),
+                background: '#040712',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: '8px',
+                overflow: 'hidden',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4)'
+              }}>
+                {/* Background preview image */}
+                <img
+                  src={`${API_BASE_URL}${resolvedTemplate.template_url}`}
+                  alt="Onboarded template"
+                  style={{ width: '100%', height: '100%', objectFit: 'fill' }}
+                />
+
+                {/* CSS Coordinate overlays */}
+                <div style={getOverlayStyle(resolvedTemplate.hero, '#3b82f6', 'Hero safe zone')}>
+                  <span style={{ fontSize: '7px', color: '#3b82f6', background: 'rgba(4,7,18,0.85)', padding: '1px 3px', borderRadius: '2px', fontWeight: 800 }}>HERO WINDOW</span>
+                </div>
+                <div style={getOverlayStyle(resolvedTemplate.logo, '#ec4899', 'Logo area')}>
+                  <span style={{ fontSize: '7px', color: '#ec4899', background: 'rgba(4,7,18,0.85)', padding: '1px 3px', borderRadius: '2px', fontWeight: 800 }}>LOGO</span>
+                </div>
+                <div style={getOverlayStyle(resolvedTemplate.headline, '#eab308', 'Headline area')}>
+                  <span style={{ fontSize: '7px', color: '#eab308', background: 'rgba(4,7,18,0.85)', padding: '1px 3px', borderRadius: '2px', fontWeight: 800 }}>HEADLINE</span>
+                </div>
+                <div style={getOverlayStyle(resolvedTemplate.offer, '#10b981', 'Offer area')}>
+                  <span style={{ fontSize: '7px', color: '#10b981', background: 'rgba(4,7,18,0.85)', padding: '1px 3px', borderRadius: '2px', fontWeight: 800 }}>OFFER</span>
+                </div>
+                <div style={getOverlayStyle(resolvedTemplate.footer, '#8b5cf6', 'Footer area')}>
+                  <span style={{ fontSize: '7px', color: '#8b5cf6', background: 'rgba(4,7,18,0.85)', padding: '1px 3px', borderRadius: '2px', fontWeight: 800 }}>FOOTER</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Coordinate grid details list */}
+            <div className="terminal-block" style={{ padding: '16px', fontSize: '11px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px', fontWeight: 700, color: 'hsl(var(--secondary))' }}>
+                DATABASE COORDINATES EXTRACTED:
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontFamily: 'monospace' }}>
+                <div>Canvas size: {resolvedTemplate.canvas_width}x{resolvedTemplate.canvas_height} px</div>
+                <div>Aspect ratio: {resolvedTemplate.aspect_ratio}</div>
+                <div>Hero space: x={resolvedTemplate.hero.x}, y={resolvedTemplate.hero.y}, w={resolvedTemplate.hero.w}, h={resolvedTemplate.hero.h}</div>
+                <div>Headline box: x={resolvedTemplate.headline.x}, y={resolvedTemplate.headline.y}, w={resolvedTemplate.headline.w}, h={resolvedTemplate.headline.h}</div>
+                <div>Logo box: x={resolvedTemplate.logo.x}, y={resolvedTemplate.logo.y}, w={resolvedTemplate.logo.w}, h={resolvedTemplate.logo.h}</div>
+                <div>Offer box: x={resolvedTemplate.offer.x}, y={resolvedTemplate.offer.y}, w={resolvedTemplate.offer.w}, h={resolvedTemplate.offer.h}</div>
+                <div style={{ gridColumn: 'span 2' }}>Footer zone: x={resolvedTemplate.footer.x}, y={resolvedTemplate.footer.y}, w={resolvedTemplate.footer.w}, h={resolvedTemplate.footer.h}</div>
+              </div>
+              <div style={{ color: '#10b981', fontWeight: 700, marginTop: '4px' }}>
+                STATUS: Active template registered successfully.
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0', textAlign: 'center', color: 'hsl(var(--text-muted))', border: '1px dashed rgba(255,255,255,0.06)', borderRadius: '8px' }}>
+            <Layers className="w-8 h-8 mb-3 animate-pulse" style={{ opacity: 0.3 }} />
+            <p style={{ fontSize: '0.75rem', maxWidth: '280px', lineHeight: '1.4' }}>
+              Upload and analyze a design template to see live safe-zone previews and parsed coordinates.
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

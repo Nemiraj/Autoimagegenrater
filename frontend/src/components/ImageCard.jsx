@@ -159,12 +159,13 @@ export default function ImageCard({
   const handleDownload = (e) => {
     if (e) e.stopPropagation();
     if (!image) return;
+    const targetImage = selectedOverlayId ? image.replace('/final/', '/') : image;
     const link = document.createElement('a');
-    link.href = image;
+    link.href = targetImage;
     // Format download name using subject and variation
     const cleanSubject = (subject || 'image').toLowerCase().replace(/\s+/g, '_');
     const cleanVariation = (variation || 'variation').toLowerCase().replace(/\s+/g, '_');
-    link.download = `${cleanSubject}_${cleanVariation}.jpg`;
+    link.download = selectedOverlayId ? `${cleanSubject}_${cleanVariation}.jpg` : `branded_${cleanSubject}_${cleanVariation}.jpg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -289,7 +290,7 @@ export default function ImageCard({
         // Direct merge on-demand API call
         const payload = {
           base_image_url: absoluteImageUrl,
-          dealership_id: parseInt(selectedOverlayId)
+          dealership_id: selectedOverlayId.toString()
         };
         response = await fetch(`http://localhost:8000/api/images/merge-on-demand`, {
           method: 'POST',
@@ -382,96 +383,115 @@ export default function ImageCard({
         >
           {image ? (
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-              {/* Layer 0 (Full Background AI Image to prevent black voids in alignment/aspect gaps) */}
-              <img
-                src={image}
-                alt=""
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover'
-                }}
-              />
-              
-              {/* Layer 1 (Base AI Image) */}
-              <img
-                src={image}
-                alt={variation}
-                style={safeStyles}
-              />
-              
-              {/* Layer 2: Modular Overlay / Legacy Overlay Fallback */}
-              {brand && footerUrl ? (
-                <>
-                  {/* Layer 2a (The Footer): local dealership address bar */}
-                  {footerUrl && (
-                    <img
-                      src={footerUrl.startsWith('http') ? footerUrl : `http://localhost:8000${footerUrl}`}
-                      alt="Dealership Footer"
-                      className="absolute bottom-0 w-full h-auto object-contain"
-                      style={{
-                        zIndex: 10,
-                        pointerEvents: 'none'
-                      }}
-                      crossOrigin="anonymous"
-                    />
-                  )}
-
-                  {/* Layer 2b (The Brand Logo): brand configuration logo */}
-                  {brand.masterLogoUrl && (
-                    <img
-                      src={brand.masterLogoUrl.startsWith('http') ? brand.masterLogoUrl : `http://localhost:8000${brand.masterLogoUrl}`}
-                      alt="Brand Logo"
-                      className={`absolute ${(brand.logoConfig?.marginY) || 'top-6'} ${(brand.logoConfig?.marginX) || 'right-6'} ${(brand.logoConfig?.scale) || 'w-16 md:w-24'} object-contain`}
-                      style={{
-                        zIndex: 11,
-                        pointerEvents: 'none'
-                      }}
-                      crossOrigin="anonymous"
-                    />
-                  )}
-                </>
+              {!selectedOverlayId ? (
+                /* Pre-composed final image directly from backend */
+                <img
+                  src={image}
+                  alt={variation}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover'
+                  }}
+                />
               ) : (
+                /* Dynamic overlay view based on raw background image */
                 <>
-                  {/* Legacy single-image template overlay */}
-                  {selectedOverlayId && resolvedTemplateUrl && (
-                    <img
-                      src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `http://localhost:8000${resolvedTemplateUrl}`}
-                      alt="Dealership Template Overlay"
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'fill',
-                        pointerEvents: 'none',
-                        zIndex: 10
-                      }}
-                      crossOrigin="anonymous"
-                    />
-                  )}
+                  {/* Layer 0 (Full Background AI Image to prevent black voids in alignment/aspect gaps) */}
+                  <img
+                    src={image.replace('/final/', '/')}
+                    alt=""
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover'
+                    }}
+                  />
                   
-                  {/* Fallback Template Overlay (if selectedOverlayId is not active) */}
-                  {!selectedOverlayId && resolvedTemplateUrl && (
-                    <img
-                      src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `http://localhost:8000${resolvedTemplateUrl}`}
-                      alt="Dealership Template Overlay"
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'fill',
-                        pointerEvents: 'none',
-                        zIndex: 1
-                      }}
-                      crossOrigin="anonymous"
-                    />
+                  {/* Layer 1 (Base AI Image) */}
+                  <img
+                    src={image.replace('/final/', '/')}
+                    alt={variation}
+                    style={safeStyles}
+                  />
+                  
+                  {/* Layer 2: Modular Overlay / Legacy Overlay Fallback */}
+                  {brand && footerUrl ? (
+                    <>
+                      {/* Layer 2a (The Footer): local dealership address bar */}
+                      {footerUrl && (
+                        <img
+                          src={footerUrl.startsWith('http') ? footerUrl : `http://localhost:8000${footerUrl}`}
+                          alt="Dealership Footer"
+                          className="absolute bottom-0 w-full h-auto object-contain"
+                          style={{
+                            zIndex: 10,
+                            pointerEvents: 'none'
+                          }}
+                          crossOrigin="anonymous"
+                        />
+                      )}
+
+                      {/* Layer 2b (The Brand Logo): brand configuration logo */}
+                      {brand.masterLogoUrl && (
+                        <img
+                          src={brand.masterLogoUrl.startsWith('http') ? brand.masterLogoUrl : `http://localhost:8000${brand.masterLogoUrl}`}
+                          alt="Brand Logo"
+                          className={`absolute ${(brand.logoConfig?.marginY) || 'top-6'} ${(brand.logoConfig?.marginX) || 'left-6'} ${(brand.logoConfig?.scale) || 'w-16 md:w-24'} object-contain`}
+                          style={{
+                            zIndex: 11,
+                            pointerEvents: 'none'
+                          }}
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {/* Legacy single-image template overlay */}
+                      {resolvedTemplateUrl && (
+                        <img
+                          src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `http://localhost:8000${resolvedTemplateUrl}`}
+                          alt="Dealership Template Overlay"
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'fill',
+                            pointerEvents: 'none',
+                            zIndex: 10
+                          }}
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                      
+                      {/* Fallback Template Overlay (if selectedOverlayId is not active) */}
+                      {!selectedOverlayId && resolvedTemplateUrl && (
+                        <img
+                          src={resolvedTemplateUrl.startsWith('http') ? resolvedTemplateUrl : `http://localhost:8000${resolvedTemplateUrl}`}
+                          alt="Dealership Template Overlay"
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'fill',
+                            pointerEvents: 'none',
+                            zIndex: 1
+                          }}
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                    </>
                   )}
                 </>
               )}

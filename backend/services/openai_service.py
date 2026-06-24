@@ -87,6 +87,39 @@ async def sanitize_and_blend_prompt(prompts: List[str]) -> str:
 async def generate_single_image(client: AsyncOpenAI, prompt: str, aspect_ratio: str) -> str:
     """
     Generates a single image using the resolved model (e.g. gpt-oss-120b).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     Returns the image URL or base64 data URI.
     Raises exceptions on failure.
     """

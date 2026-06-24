@@ -1,5 +1,6 @@
 # Reload trigger: model selection changed to GPT Image 2
 import os
+import re
 from dotenv import load_dotenv
 load_dotenv()
 import uuid
@@ -160,29 +161,34 @@ def read_root():
 
 @app.get("/clients")
 async def get_clients():
-    """Fetch all available client profiles dynamically from MySQL."""
-    from database import get_all_clients, ASYNC_MODE, async_session, sync_session, Brand, Template
-    from sqlalchemy.future import select
+    """Fetch all available client profiles dynamically from MongoDB."""
+    from database import db, doc_to_model, get_all_clients, Brand, Template
     import anyio
 
     try:
         # Fetch brands and active templates to resolve nested configs
-        if ASYNC_MODE:
-            async with async_session() as session:
-                brand_res = await session.execute(select(Brand))
-                brands = brand_res.scalars().all()
-                tpl_res = await session.execute(select(Template).where(Template.status == "active"))
-                templates = tpl_res.scalars().all()
-        else:
-            def sync_query():
-                with sync_session() as session:
-                    brands = session.query(Brand).all()
-                    templates = session.query(Template).filter(Template.status == "active").all()
-                    return brands, templates
-            brands, templates = await anyio.to_thread.run_sync(sync_query)
+        brands_cursor = db.brands.find({})
+        brands_docs = await brands_cursor.to_list(length=1000)
+        brands = [doc_to_model(b, Brand) for b in brands_docs]
 
-        brand_map = {b.id: b.name for b in brands}
-        brand_map_objs = {b.id: b for b in brands}
+        templates_cursor = db.templates.find({"status": "active"})
+        templates_docs = await templates_cursor.to_list(length=1000)
+        templates = [doc_to_model(t, Template) for t in templates_docs]
+
+        brand_map = {}
+        brand_map_objs = {}
+        brand_prefix_map = {}
+        for b in brands:
+            if b.id is not None:
+                brand_map[str(b.id)] = b.name
+                brand_map_objs[str(b.id)] = b
+                try:
+                    brand_map[int(b.id)] = b.name
+                    brand_map_objs[int(b.id)] = b
+                except Exception:
+                    pass
+            if b.code_prefix:
+                brand_prefix_map[b.code_prefix.strip().upper()] = b
 
         # Group templates by code
         from collections import defaultdict
@@ -201,6 +207,11 @@ async def get_clients():
         
         def resolve_brand_name(client):
             if client.code:
+                prefix = client.code.split("-")[0].strip().upper()
+                brand_obj = brand_prefix_map.get(prefix)
+                if brand_obj:
+                    return brand_obj.name
+            if client.code:
                 c_upper = client.code.strip().upper()
                 if c_upper.startswith("TATA"):
                     return "Tata"
@@ -217,7 +228,11 @@ async def get_clients():
 
         result_clients = []
         for client in clients:
-            brand_obj = brand_map_objs.get(client.brand_id)
+            brand_obj = brand_map_objs.get(str(client.brand_id)) or brand_map_objs.get(client.brand_id)
+            if not brand_obj and client.code:
+                prefix = client.code.split("-")[0].strip().upper()
+                brand_obj = brand_prefix_map.get(prefix)
+                
             brand_info = {
                 "id": brand_obj.id if brand_obj else None,
                 "name": brand_obj.name if brand_obj else "Unknown",
@@ -298,8 +313,8 @@ async def generate_campaign(payload: CampaignRequest, background_tasks: Backgrou
 
     # If custom tasks are provided, bypass normal rules engine and directly queue these tasks
     if payload.custom_tasks:
-        from database import save_tasks_to_db, Brand, ASYNC_MODE, async_session, sync_session, Task
-        from sqlalchemy.future import select
+        from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
+        
         import anyio
         from asset_loader import get_car_image_base64
 
@@ -319,15 +334,13 @@ async def generate_campaign(payload: CampaignRequest, background_tasks: Backgrou
             except Exception:
                 model_colors = {}
 
-        if ASYNC_MODE:
-            async with async_session() as session:
-                brand_res = await session.execute(select(Brand).where(Brand.id == client.brand_id))
-                brand = brand_res.scalars().first()
-        else:
-            def sync_brand():
-                with sync_session() as session:
-                    return session.query(Brand).filter(Brand.id == client.brand_id).first()
-            brand = await anyio.to_thread.run_sync(sync_brand)
+        brand_doc = None
+        if client.brand_id:
+            brand_doc = await db.brands.find_one({"_id": get_id_filter(client.brand_id)})
+        if not brand_doc and client.code:
+            prefix = client.code.split("-")[0].strip().upper()
+            brand_doc = await db.brands.find_one({"code_prefix": {"$regex": f"^{re.escape(prefix)}$", "$options": "i"}})
+        brand = doc_to_model(brand_doc, Brand)
         brand_name = brand.name if brand else "Unknown Brand"
 
         all_final_tasks = []
@@ -495,73 +508,51 @@ async def generate_month(payload: GenerateMonthRequest, background_tasks: Backgr
 @app.get("/campaign/{campaign_id}")
 async def get_campaign_status(campaign_id: str):
     """Retrieve details, status, and completed image URLs for a campaign from MySQL."""
-    from database import get_client_profile, Task, CalendarEvent, ContentType, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
 
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                query = (
-                    select(Task, CalendarEvent.event_name, ContentType.name)
-                    .outerjoin(CalendarEvent, Task.event_id == CalendarEvent.id)
-                    .outerjoin(ContentType, Task.content_type_id == ContentType.id)
-                    .where(Task.campaign_id == campaign_id)
-                )
-                res = await session.execute(query)
-                rows = list(res.all())
-        else:
-            def sync_query():
-                with sync_session() as session:
-                    return (
-                        session.query(Task, CalendarEvent.event_name, ContentType.name)
-                        .outerjoin(CalendarEvent, Task.event_id == CalendarEvent.id)
-                        .outerjoin(ContentType, Task.content_type_id == ContentType.id)
-                        .filter(Task.campaign_id == campaign_id)
-                        .all()
-                    )
-            rows = await anyio.to_thread.run_sync(sync_query)
-
-        if not rows:
+        tasks_cursor = db.tasks.find({"campaign_id": campaign_id})
+        tasks_docs = await tasks_cursor.to_list(length=1000)
+        tasks = [doc_to_model(t, Task) for t in tasks_docs]
+        
+        if not tasks:
             raise HTTPException(status_code=404, detail="Campaign not found")
-
-        # Extract metadata from the first task's client
-        first_task = rows[0][0]
+            
+        first_task = tasks[0]
         client_id = first_task.client_id
         client = await get_client_profile(client_id)
+        brand = None
         if client:
-            from database import Brand
-            if ASYNC_MODE:
-                async with async_session() as session:
-                    brand_res = await session.execute(select(Brand).where(Brand.id == client.brand_id))
-                    brand = brand_res.scalars().first()
-            else:
-                def sync_brand():
-                    with sync_session() as session:
-                        return session.query(Brand).filter(Brand.id == client.brand_id).first()
-                brand = await anyio.to_thread.run_sync(sync_brand)
+            brand_doc = None
+            if client.brand_id:
+                brand_doc = await db.brands.find_one({"_id": get_id_filter(client.brand_id)})
+            if not brand_doc and client.code:
+                prefix = client.code.split("-")[0].strip().upper()
+                brand_doc = await db.brands.find_one({"code_prefix": {"$regex": f"^{re.escape(prefix)}$", "$options": "i"}})
+            brand = doc_to_model(brand_doc, Brand)
             client_name = f"{brand.name if brand else 'Unknown'} ({client.name})"
         else:
             client_name = "Unknown Client"
 
-        total_tasks = len(rows)
-        completed_tasks = sum(1 for row in rows if row[0].status in ("Completed", "Failed"))
+        total_tasks = len(tasks)
+        completed_tasks = sum(1 for t in tasks if t.status in ("Completed", "Failed"))
 
         # Determine overall status: 'completed' if all are done, 'processing' otherwise
         overall_status = "completed" if completed_tasks == total_tasks else "processing"
 
         images = []
-        for task, event_name, content_type_name in rows:
+        for task in tasks:
             images.append({
                 "id": task.task_id,
                 "month": task.month,
-                "festival_name": event_name if event_name else task.festival_name,
+                "festival_name": getattr(task, "festival_name", ""),
                 "model": task.model,
                 "prompt": task.final_prompt,
                 "image_url": task.result_url if task.status == "Completed" else "",
                 "status": task.status,
                 "seed": getattr(task, "seed", None),
-                "content_type_name": content_type_name if content_type_name else "Sales Poster"
+                "content_type_name": getattr(task, "content_type_name", "Sales Poster") or "Sales Poster"
             })
 
         return {
@@ -579,10 +570,9 @@ async def get_campaign_status(campaign_id: str):
         raise HTTPException(status_code=500, detail="Failed to query database.")
 
 @app.get("/download-zip/{campaign_id}")
-async def download_zip(campaign_id: str, dealership_id: Optional[int] = None):
+async def download_zip(campaign_id: str, dealership_id: Optional[str] = None):
     """Compile all generated campaign image files into a single .ZIP package, optionally applying dealership branding templates."""
-    from database import get_campaign_tasks, Dealership, Template, Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     from PIL import Image, ImageOps
 
@@ -592,40 +582,32 @@ async def download_zip(campaign_id: str, dealership_id: Optional[int] = None):
     if dealership_id:
         try:
             dealership = None
-            if ASYNC_MODE:
-                async with async_session() as session:
-                    result = await session.execute(select(Dealership).where(Dealership.id == dealership_id))
-                    dealership = result.scalars().first()
-            else:
-                def sync_dealer_query():
-                    with sync_session() as session:
-                        return session.query(Dealership).filter(Dealership.id == dealership_id).first()
-                dealership = await anyio.to_thread.run_sync(sync_dealer_query)
+            dealership_doc = await db.dealerships.find_one({"_id": get_id_filter(dealership_id)})
+            dealership = doc_to_model(dealership_doc, Dealership)
 
             if dealership:
                 template = None
-                if ASYNC_MODE:
-                    async with async_session() as session:
-                        result = await session.execute(
-                            select(Template).where(
-                                Template.dealership_code == dealership.code,
-                                Template.status == "active"
-                            )
-                        )
-                        template = resolve_best_branding_template(result.scalars().all())
-                        brand_res = await session.execute(select(Brand).where(Brand.id == dealership.brand_id))
-                        brand = brand_res.scalars().first()
-                else:
-                    def sync_tpl_query():
-                        with sync_session() as session:
-                            active_templates = session.query(Template).filter(
-                                Template.dealership_code == dealership.code,
-                                Template.status == "active"
-                            ).all()
-                            best_tpl = resolve_best_branding_template(active_templates)
-                            br = session.query(Brand).filter(Brand.id == dealership.brand_id).first()
-                            return best_tpl, br
-                    template, brand = await anyio.to_thread.run_sync(sync_tpl_query)
+                logo_record = None
+                
+                # Fetch templates from MongoDB matching dealership.code
+                templates_cursor = db.templates.find({
+                    "dealership_code": dealership.code,
+                    "status": "active"
+                })
+                templates_docs = await templates_cursor.to_list(length=1000)
+                all_templates = [doc_to_model(t, Template) for t in templates_docs]
+                
+                template = resolve_best_branding_template(all_templates)
+                logo_record = next((t for t in all_templates if "logo" in t.name.lower()), None)
+                
+                # Fetch brand from MongoDB with fallback to code prefix
+                brand_doc = None
+                if dealership.brand_id:
+                    brand_doc = await db.brands.find_one({"_id": get_id_filter(dealership.brand_id)})
+                if not brand_doc and dealership.code:
+                    prefix = dealership.code.split("-")[0].strip().upper()
+                    brand_doc = await db.brands.find_one({"code_prefix": {"$regex": f"^{re.escape(prefix)}$", "$options": "i"}})
+                brand = doc_to_model(brand_doc, Brand)
         except Exception as db_err:
             logger.error(f"ZIP branded: Failed to resolve template/brand for dealership {dealership_id}: {db_err}")
 
@@ -645,16 +627,27 @@ async def download_zip(campaign_id: str, dealership_id: Optional[int] = None):
             for idx, task in enumerate(completed_tasks):
                 image_url = task.result_url
                 if image_url.startswith("/static/outputs/"):
-                    filename = image_url.replace("/static/outputs/", "")
-                    local_path = os.path.join(OUTPUTS_DIR, filename)
-                    if os.path.exists(local_path):
-                        clean_fest = task.festival_name.replace(" ", "_").replace("/", "_")
-                        clean_model = task.model.replace(" ", "_").replace("/", "_")
-                        zip_filename = f"{clean_fest}_{clean_model}_{idx}.png"
-                        try:
+                    filename = os.path.basename(image_url)
+                    final_path = os.path.join(OUTPUTS_DIR, "final", filename)
+                    raw_path = os.path.join(OUTPUTS_DIR, filename)
+                    
+                    clean_fest = task.festival_name.replace(" ", "_").replace("/", "_")
+                    clean_model = task.model.replace(" ", "_").replace("/", "_")
+                    zip_filename = f"{clean_fest}_{clean_model}_{idx}.png"
+                    
+                    try:
+                        # Determine if we can package the pre-composed final image directly
+                        use_precomposed = True
+                        if dealership_id:
+                            if task.dealer_id and int(task.dealer_id) != int(dealership_id):
+                                use_precomposed = False
+                        
+                        if use_precomposed and os.path.exists(final_path):
+                            zip_file.write(final_path, zip_filename)
+                        elif os.path.exists(raw_path):
                             if template:
-                                # Package the merged/branded image with template overlay
-                                with open(local_path, "rb") as f:
+                                # Package the dynamically merged/branded image
+                                with open(raw_path, "rb") as f:
                                     raw_image_bytes = f.read()
                                     
                                 layout_metadata = None
@@ -675,24 +668,39 @@ async def download_zip(campaign_id: str, dealership_id: Optional[int] = None):
                                     brand_logo_config = brand.logo_config
 
                                 from services.image_merger import composite_dealership_template
+                                dealership_info = {
+                                    "name": dealership.name,
+                                    "phone": dealership.phone,
+                                    "address": dealership.address,
+                                    "website": dealership.website
+                                } if dealership else None
                                 composite_buffer = await composite_dealership_template(
                                     raw_image_bytes=raw_image_bytes,
                                     template_record=template,
                                     layout_metadata=layout_metadata,
                                     assets_dir=ASSETS_DIR,
                                     brand_logo_path=brand_logo_path,
-                                    brand_logo_config=brand_logo_config
+                                    brand_logo_config=brand_logo_config,
+                                    headline_text=task.headline,
+                                    subheadline_text=task.subheadline,
+                                    offer_text=task.offer_text,
+                                    dealership_info=dealership_info,
+                                    brand_name=brand.name if brand else None,
+                                    logo_record=logo_record
                                 )
                                 zip_file.writestr(zip_filename, composite_buffer.read())
                             else:
-                                # Package the raw unbranded image
-                                zip_file.write(local_path, zip_filename)
-                        except Exception as e:
-                            logger.error(f"Error packing images for task {local_path} into ZIP: {e}")
+                                zip_file.write(raw_path, zip_filename)
+                        else:
+                            # Fallback if raw path is missing but final exists
+                            if os.path.exists(final_path):
+                                zip_file.write(final_path, zip_filename)
+                    except Exception as e:
+                        logger.error(f"Error packing images for task {filename} into ZIP: {e}")
 
         zip_buffer.seek(0)
 
-        filename_prefix = f"branded_{dealership_id}_" if template else ""
+        filename_prefix = f"branded_{dealership_id}_" if (dealership_id and not use_precomposed) else ""
         return StreamingResponse(
             zip_buffer,
             media_type="application/x-zip-compressed",
@@ -706,23 +714,17 @@ async def download_zip(campaign_id: str, dealership_id: Optional[int] = None):
 @app.get("/api/brands")
 async def get_brands():
     """Fetch all active brands asynchronously from MySQL."""
-    from database import Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                result = await session.execute(select(Brand))
-                brands = result.scalars().all()
-        else:
-            def sync_query():
-                with sync_session() as session:
-                    return session.query(Brand).all()
-            brands = await anyio.to_thread.run_sync(sync_query)
+        brands_cursor = db.brands.find({})
+        brands_docs = await brands_cursor.to_list(length=1000)
+        brands = [doc_to_model(b, Brand) for b in brands_docs]
             
         return [
             {
+                "_id": b.id,
                 "id": b.id,
                 "name": b.name,
                 "code_prefix": b.code_prefix,
@@ -736,33 +738,18 @@ async def get_brands():
         raise HTTPException(status_code=500, detail="Database query failed")
 
 @app.put("/api/brands/{brand_id}")
-async def update_brand_config(brand_id: int, payload: BrandConfigPayload):
-    from database import Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+async def update_brand_config(brand_id: str, payload: BrandConfigPayload):
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                brand_res = await session.execute(select(Brand).where(Brand.id == brand_id))
-                brand = brand_res.scalars().first()
-                if not brand:
-                    raise HTTPException(status_code=404, detail="Brand not found")
-                brand.logo_config = payload.logo_config
-                if payload.logo_url is not None:
-                    brand.logo_url = payload.logo_url
-                await session.commit()
-        else:
-            def sync_update():
-                with sync_session() as session:
-                    brand = session.query(Brand).filter(Brand.id == brand_id).first()
-                    if not brand:
-                        raise HTTPException(status_code=404, detail="Brand not found")
-                    brand.logo_config = payload.logo_config
-                    if payload.logo_url is not None:
-                        brand.logo_url = payload.logo_url
-                    session.commit()
-            await anyio.to_thread.run_sync(sync_update)
+        update_fields = {"logo_config": payload.logo_config}
+        if payload.logo_url is not None:
+            update_fields["logo_url"] = payload.logo_url
+            
+        res = await db.brands.update_one({"_id": get_id_filter(brand_id)}, {"$set": update_fields})
+        if res.matched_count == 0:
+            raise HTTPException(status_code=404, detail="Brand not found")
             
         return {"success": True, "message": "Brand configuration updated successfully."}
     except HTTPException:
@@ -772,9 +759,8 @@ async def update_brand_config(brand_id: int, payload: BrandConfigPayload):
         raise HTTPException(status_code=500, detail="Database write failed")
 
 @app.post("/api/brands/{brand_id}/upload-logo")
-async def upload_brand_logo(brand_id: int, file: UploadFile = File(...)):
-    from database import Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+async def upload_brand_logo(brand_id: str, file: UploadFile = File(...)):
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     import shutil
     
@@ -791,23 +777,9 @@ async def upload_brand_logo(brand_id: int, file: UploadFile = File(...)):
             
         logo_url = f"/assets/logos/{filename}"
         
-        if ASYNC_MODE:
-            async with async_session() as session:
-                brand_res = await session.execute(select(Brand).where(Brand.id == brand_id))
-                brand = brand_res.scalars().first()
-                if not brand:
-                    raise HTTPException(status_code=404, detail="Brand not found")
-                brand.logo_url = logo_url
-                await session.commit()
-        else:
-            def sync_update():
-                with sync_session() as session:
-                    brand = session.query(Brand).filter(Brand.id == brand_id).first()
-                    if not brand:
-                        raise HTTPException(status_code=404, detail="Brand not found")
-                    brand.logo_url = logo_url
-                    session.commit()
-            await anyio.to_thread.run_sync(sync_update)
+        res = await db.brands.update_one({"_id": get_id_filter(brand_id)}, {"$set": {"logo_url": logo_url}})
+        if res.matched_count == 0:
+            raise HTTPException(status_code=404, detail="Brand not found")
             
         return {"success": True, "logo_url": logo_url}
     except HTTPException:
@@ -818,45 +790,65 @@ async def upload_brand_logo(brand_id: int, file: UploadFile = File(...)):
 
 @app.get("/api/dealerships")
 async def get_dealerships(brand_prefix: Optional[str] = None):
-    """Fetch active dealerships asynchronously from MySQL, optionally filtered by brand_prefix."""
-    from database import Dealership, Template, Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    """Fetch active dealerships asynchronously from MongoDB, optionally filtered by brand_prefix."""
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                query = select(Dealership).where(Dealership.status == "active")
-                if brand_prefix:
-                    upper_prefix = brand_prefix.strip().upper()
-                    query = query.where(Dealership.code.ilike(f"{upper_prefix}%"))
-                result = await session.execute(query)
-                dealerships = result.scalars().all()
-                
-                # Fetch active templates
-                tpl_res = await session.execute(select(Template).where(Template.status == "active"))
-                templates = tpl_res.scalars().all()
-
-                # Fetch brands
-                brand_res = await session.execute(select(Brand))
-                brands = brand_res.scalars().all()
-        else:
-            def sync_query():
-                with sync_session() as session:
-                    q = session.query(Dealership).filter(Dealership.status == "active")
-                    if brand_prefix:
-                        upper_prefix = brand_prefix.strip().upper()
-                        q = q.filter(Dealership.code.ilike(f"{upper_prefix}%"))
-                    dealers = q.all()
-                    
-                    tpls = session.query(Template).filter(Template.status == "active").all()
-                    brs = session.query(Brand).all()
-                    return dealers, tpls, brs
-            dealerships, templates, brands = await anyio.to_thread.run_sync(sync_query)
+        query = {"status": "active"}
+        if brand_prefix:
+            upper_prefix = brand_prefix.strip().upper()
+            # To handle mismatched brand_id fields, look up brand IDs matching the prefix/name/ID
+            matched_brands_cursor = db.brands.find({
+                "$or": [
+                    {"code_prefix": {"$regex": f"^{re.escape(upper_prefix)}$", "$options": "i"}},
+                    {"name": {"$regex": f"^{re.escape(upper_prefix)}$", "$options": "i"}},
+                    {"_id": get_id_filter(brand_prefix)}
+                ]
+            })
+            matched_brands = await matched_brands_cursor.to_list(length=20)
+            brand_ids_expanded = []
+            for b in matched_brands:
+                brand_ids_expanded.append(b["_id"])
+                try:
+                    brand_ids_expanded.append(str(b["_id"]))
+                except Exception:
+                    pass
+                try:
+                    brand_ids_expanded.append(int(b["_id"]))
+                except Exception:
+                    pass
             
-        brand_map = {b.id: b for b in brands}
+            query["$or"] = [
+                {"code": {"$regex": f"^{re.escape(upper_prefix)}", "$options": "i"}},
+                {"brand_id": {"$in": brand_ids_expanded}}
+            ]
+        
+        dealerships_cursor = db.dealerships.find(query)
+        dealerships_docs = await dealerships_cursor.to_list(length=1000)
+        dealerships = [doc_to_model(d, Dealership) for d in dealerships_docs]
+        
+        templates_cursor = db.templates.find({"status": "active"})
+        templates_docs = await templates_cursor.to_list(length=1000)
+        templates = [doc_to_model(t, Template) for t in templates_docs]
+        
+        brands_cursor = db.brands.find({})
+        brands_docs = await brands_cursor.to_list(length=1000)
+        brands = [doc_to_model(b, Brand) for b in brands_docs]
+        
+        brand_map = {}
+        brand_prefix_map = {}
+        for b in brands:
+            if b.id is not None:
+                brand_map[str(b.id)] = b
+                try:
+                    brand_map[int(b.id)] = b
+                except Exception:
+                    pass
+            if b.code_prefix:
+                brand_prefix_map[b.code_prefix.strip().upper()] = b
 
-        # Group templates by dealership code to resolve the best branding template frame
+        # Group templates by dealership code to resolve the best branding template frame & custom logo
         from collections import defaultdict
         templates_by_code = defaultdict(list)
         for t in templates:
@@ -864,10 +856,14 @@ async def get_dealerships(brand_prefix: Optional[str] = None):
                 templates_by_code[t.dealership_code.strip().upper()].append(t)
                 
         template_map = {}
+        logo_map = {}
         for code, t_list in templates_by_code.items():
             best_tpl = resolve_best_branding_template(t_list)
             if best_tpl:
                 template_map[code] = best_tpl
+            logo_tpl = next((t for t in t_list if "logo" in t.name.lower()), None)
+            if logo_tpl:
+                logo_map[code] = logo_tpl
         
         def format_url(path: Optional[str]) -> Optional[str]:
             if not path:
@@ -876,7 +872,11 @@ async def get_dealerships(brand_prefix: Optional[str] = None):
             
         result_dealers = []
         for d in dealerships:
-            brand_obj = brand_map.get(d.brand_id)
+            brand_obj = brand_map.get(str(d.brand_id)) or brand_map.get(d.brand_id)
+            if not brand_obj and d.code:
+                prefix = d.code.split("-")[0].strip().upper()
+                brand_obj = brand_prefix_map.get(prefix)
+                
             brand_info = {
                 "id": brand_obj.id if brand_obj else None,
                 "name": brand_obj.name if brand_obj else "Unknown",
@@ -890,10 +890,12 @@ async def get_dealerships(brand_prefix: Optional[str] = None):
             }
 
             best_tpl = template_map.get(d.code.strip().upper())
+            logo_tpl = logo_map.get(d.code.strip().upper())
             fallback_footer = format_url(best_tpl.template_url_dark or best_tpl.template_url_light) if best_tpl else f"/assets/dealers/{d.code.lower()}_footer.png"
             footer_url = format_url(d.footer_url) if d.footer_url else fallback_footer
 
             result_dealers.append({
+                "_id": d.id,
                 "id": d.id,
                 "brand_id": d.brand_id,
                 "name": d.name,
@@ -910,6 +912,9 @@ async def get_dealerships(brand_prefix: Optional[str] = None):
                 "layout_metadata": best_tpl.layout_metadata if best_tpl else None,
                 "safe_zone_bbox": best_tpl.safe_zone_bbox if best_tpl else None,
                 "aspect_ratio": best_tpl.aspect_ratio if best_tpl else "4:5",
+                "logo_image_url": format_url(logo_tpl.template_url_dark or logo_tpl.template_url_light) if logo_tpl else brand_info["masterLogoUrl"],
+                "logo_url_light": format_url(logo_tpl.template_url_light) if logo_tpl else brand_info["masterLogoUrl"],
+                "logo_url_dark": format_url(logo_tpl.template_url_dark) if logo_tpl else brand_info["masterLogoUrl"],
                 "footerUrl": footer_url,
                 "brand": brand_info
             })
@@ -929,55 +934,79 @@ async def download_branded_image(
     Downloads raw generated image, composites active transparent template from MySQL,
     and returns a StreamingResponse file download.
     """
-    from database import Template, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
+    
     from fastapi.responses import StreamingResponse
     import anyio
     import httpx
     import urllib.parse
     import io
     
+    parsed_url = urllib.parse.urlparse(generated_image_url)
+    path_str = parsed_url.path
+    filename = os.path.basename(path_str)
+    
+    final_path = os.path.join(OUTPUTS_DIR, "final", filename)
+    raw_path = os.path.join(OUTPUTS_DIR, filename)
+    
+    task_id = os.path.splitext(filename)[0]
+    
+    # 1. Determine if we can serve the pre-composed final image directly
+    use_precomposed = False
+    try:
+        task_doc = await db.tasks.find_one({"task_id": task_id})
+        task_record = doc_to_model(task_doc, Task) if task_doc else None
+            
+        if task_record:
+            dealer_code = None
+            dealer_doc = await db.dealerships.find_one({"_id": get_id_filter(task_record.dealer_id)})
+            dealer = doc_to_model(dealer_doc, Dealership) if dealer_doc else None
+            dealer_code = dealer.code if dealer else None
+                
+            if dealer_code and dealer_code.strip().lower() == dealership_code.strip().lower():
+                # Check if template_id is provided and if it matches task template
+                if not template_id or int(template_id) == int(task_record.template_id or 0):
+                    use_precomposed = True
+    except Exception as e:
+        logger.warning(f"Error checking pre-composed task matching in download: {e}")
+        
+    if use_precomposed and os.path.exists(final_path):
+        logger.info(f"Serving pre-composed final branded image from {final_path}")
+        return StreamingResponse(
+            open(final_path, "rb"),
+            media_type="image/png",
+            headers={"Content-Disposition": f"attachment; filename=branded_{filename}"}
+        )
+
+    # If different dealership/template requested, perform dynamic compositing
     # 1. Database Query: Look up the templates table using dealership_code
     template = None
+    logo_record = None
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                query = select(Template).where(
-                    Template.dealership_code.ilike(dealership_code),
-                    Template.status == "active"
-                )
-                if template_id:
-                    query = query.where(Template.id == template_id)
-                    result = await session.execute(query)
-                    template = result.scalars().first()
-                else:
-                    result = await session.execute(query)
-                    template = resolve_best_branding_template(result.scalars().all())
+        templates_cursor = db.templates.find({
+            "dealership_code": {"$regex": f"^{re.escape(dealership_code)}$", "$options": "i"},
+            "status": "active"
+        })
+        templates_docs = await templates_cursor.to_list(length=1000)
+        all_templates = [doc_to_model(t, Template) for t in templates_docs]
+        
+        logo_record = next((t for t in all_templates if "logo" in t.name.lower()), None)
+        if template_id:
+            template = next((t for t in all_templates if str(t.id) == str(template_id)), None)
         else:
-            def sync_tpl_query():
-                with sync_session() as session:
-                    q = session.query(Template).filter(
-                        Template.dealership_code.ilike(dealership_code),
-                        Template.status == "active"
-                    )
-                    if template_id:
-                        return q.filter(Template.id == template_id).first()
-                    else:
-                        return resolve_best_branding_template(q.all())
-            template = await anyio.to_thread.run_sync(sync_tpl_query)
+            template = resolve_best_branding_template(all_templates)
     except Exception as db_err:
         logger.error(f"Branded download: DB lookup failed: {db_err}")
 
     # 2. Fetch the raw generated image (locally from outputs directory if relative/local, or via HTTP)
     raw_image_bytes = None
     try:
-        parsed_url = urllib.parse.urlparse(generated_image_url)
-        path_str = parsed_url.path
-        
         # Check if local path to outputs
         if path_str.startswith("/static/outputs/"):
-            filename = path_str.replace("/static/outputs/", "")
-            local_path = os.path.join(OUTPUTS_DIR, filename)
+            clean_filename = path_str.replace("/static/outputs/", "")
+            if clean_filename.startswith("final/"):
+                clean_filename = clean_filename.replace("final/", "", 1)
+            local_path = os.path.join(OUTPUTS_DIR, clean_filename)
             if os.path.exists(local_path):
                 with open(local_path, "rb") as f:
                     raw_image_bytes = f.read()
@@ -1014,8 +1043,8 @@ async def download_branded_image(
                     logger.error(f"Error parsing layout metadata: {json_err}")
 
             # Resolve dynamic brand logo path & config
-            from database import Dealership, Brand, ASYNC_MODE, async_session, sync_session
-            from sqlalchemy.future import select
+            from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
+            
             import anyio
             
             brand_logo_path = None
@@ -1023,26 +1052,39 @@ async def download_branded_image(
             try:
                 dealership = None
                 brand = None
-                if ASYNC_MODE:
-                    async with async_session() as session:
-                        result = await session.execute(select(Dealership).where(Dealership.code.ilike(dealership_code)))
-                        dealership = result.scalars().first()
-                        if dealership:
-                            brand_res = await session.execute(select(Brand).where(Brand.id == dealership.brand_id))
-                            brand = brand_res.scalars().first()
-                else:
-                    def sync_dealer_query():
-                        with sync_session() as session:
-                            d = session.query(Dealership).filter(Dealership.code.ilike(dealership_code)).first()
-                            b = session.query(Brand).filter(Brand.id == d.brand_id).first() if d else None
-                            return d, b
-                    dealership, brand = await anyio.to_thread.run_sync(sync_dealer_query)
+                dealership_doc = await db.dealerships.find_one({
+                    "code": {"$regex": f"^{re.escape(dealership_code)}$", "$options": "i"}
+                })
+                dealership = doc_to_model(dealership_doc, Dealership) if dealership_doc else None
+                if dealership:
+                    brand_doc = None
+                    if dealership.brand_id:
+                        brand_doc = await db.brands.find_one({"_id": get_id_filter(dealership.brand_id)})
+                    if not brand_doc and dealership.code:
+                        prefix = dealership.code.split("-")[0].strip().upper()
+                        brand_doc = await db.brands.find_one({"code_prefix": {"$regex": f"^{re.escape(prefix)}$", "$options": "i"}})
+                    brand = doc_to_model(brand_doc, Brand)
                     
                 if brand and brand.logo_url:
                     brand_logo_path = resolve_local_asset_path(brand.logo_url)
                     brand_logo_config = brand.logo_config
             except Exception as brand_lookup_err:
                 logger.error(f"Branded download: failed to resolve brand info: {brand_lookup_err}")
+
+            # Search for a matching task to fetch headline, subheadline, and offer_text
+            task_record = None
+            try:
+                task_doc = await db.tasks.find_one({"task_id": task_id})
+                task_record = doc_to_model(task_doc, Task) if task_doc else None
+            except Exception as query_err:
+                logger.warning(f"Could not find matching task for text overlay: {query_err}")
+
+            dealership_info = {
+                "name": dealership.name,
+                "phone": dealership.phone,
+                "address": dealership.address,
+                "website": dealership.website
+            } if dealership else None
 
             from services.image_merger import composite_dealership_template
             composite_buffer = await composite_dealership_template(
@@ -1051,22 +1093,26 @@ async def download_branded_image(
                 layout_metadata=layout_metadata,
                 assets_dir=ASSETS_DIR,
                 brand_logo_path=brand_logo_path,
-                brand_logo_config=brand_logo_config
+                brand_logo_config=brand_logo_config,
+                headline_text=task_record.headline if task_record else None,
+                subheadline_text=task_record.subheadline if task_record else None,
+                offer_text=task_record.offer_text if task_record else None,
+                dealership_info=dealership_info,
+                brand_name=brand.name if brand else None,
+                logo_record=logo_record
             )
             return StreamingResponse(
                 composite_buffer,
                 media_type="image/jpeg",
-                headers={"Content-Disposition": "attachment; filename=branded_banner.jpg"}
+                headers={"Content-Disposition": f"attachment; filename=branded_{filename}"}
             )
         except Exception as compositing_err:
             logger.error(f"Branded download: compositing failed: {compositing_err}")
             
     # 4. Fallback: serve raw image directly
     media_type = "image/png"
-    filename = "banner.png"
-    if generated_image_url.endswith(".jpg") or generated_image_url.endswith(".jpeg"):
+    if filename.endswith(".jpg") or filename.endswith(".jpeg"):
         media_type = "image/jpeg"
-        filename = "banner.jpg"
         
     return StreamingResponse(
         io.BytesIO(raw_image_bytes),
@@ -1076,7 +1122,7 @@ async def download_branded_image(
 
 class MergeRequest(BaseModel):
     base_image_url: str
-    dealership_id: int
+    dealership_id: str
 
 @app.post("/api/images/merge-on-demand")
 async def merge_on_demand(payload: MergeRequest):
@@ -1084,8 +1130,7 @@ async def merge_on_demand(payload: MergeRequest):
     POST endpoint to dynamically composite a transparent dealership template
     over an AI-generated background image on-demand.
     """
-    from database import Dealership, Template, Brand, ASYNC_MODE, async_session, sync_session
-    from sqlalchemy.future import select
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
     import anyio
     import httpx
     import urllib.parse
@@ -1096,20 +1141,17 @@ async def merge_on_demand(payload: MergeRequest):
     dealership = None
     brand = None
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                result = await session.execute(select(Dealership).where(Dealership.id == payload.dealership_id))
-                dealership = result.scalars().first()
-                if dealership:
-                    brand_res = await session.execute(select(Brand).where(Brand.id == dealership.brand_id))
-                    brand = brand_res.scalars().first()
-        else:
-            def sync_dealer_query():
-                with sync_session() as session:
-                    d = session.query(Dealership).filter(Dealership.id == payload.dealership_id).first()
-                    b = session.query(Brand).filter(Brand.id == d.brand_id).first() if d else None
-                    return d, b
-            dealership, brand = await anyio.to_thread.run_sync(sync_dealer_query)
+        dealership_doc = await db.dealerships.find_one({"_id": get_id_filter(payload.dealership_id)})
+        dealership = doc_to_model(dealership_doc, Dealership)
+        brand = None
+        if dealership:
+            brand_doc = None
+            if dealership.brand_id:
+                brand_doc = await db.brands.find_one({"_id": get_id_filter(dealership.brand_id)})
+            if not brand_doc and dealership.code:
+                prefix = dealership.code.split("-")[0].strip().upper()
+                brand_doc = await db.brands.find_one({"code_prefix": {"$regex": f"^{re.escape(prefix)}$", "$options": "i"}})
+            brand = doc_to_model(brand_doc, Brand)
     except Exception as db_err:
         logger.error(f"On-demand merge: Dealer/Brand DB lookup failed: {db_err}")
         raise HTTPException(status_code=500, detail="Database query failed.")
@@ -1119,25 +1161,17 @@ async def merge_on_demand(payload: MergeRequest):
 
     # 2. Fetch Active Template for Dealership
     template = None
+    logo_record = None
     try:
-        if ASYNC_MODE:
-            async with async_session() as session:
-                result = await session.execute(
-                    select(Template).where(
-                        Template.dealership_code == dealership.code,
-                        Template.status == "active"
-                    )
-                )
-                template = resolve_best_branding_template(result.scalars().all())
-        else:
-            def sync_tpl_query():
-                with sync_session() as session:
-                    active_templates = session.query(Template).filter(
-                        Template.dealership_code == dealership.code,
-                        Template.status == "active"
-                    ).all()
-                    return resolve_best_branding_template(active_templates)
-            template = await anyio.to_thread.run_sync(sync_tpl_query)
+        templates_cursor = db.templates.find({
+            "dealership_code": dealership.code,
+            "status": "active"
+        })
+        templates_docs = await templates_cursor.to_list(length=1000)
+        all_templates = [doc_to_model(t, Template) for t in templates_docs]
+        
+        template = resolve_best_branding_template(all_templates)
+        logo_record = next((t for t in all_templates if "logo" in t.name.lower()), None)
     except Exception as db_err:
         logger.error(f"On-demand merge: Template DB lookup failed: {db_err}")
         raise HTTPException(status_code=500, detail="Database query failed.")
@@ -1154,6 +1188,8 @@ async def merge_on_demand(payload: MergeRequest):
         # Check if local path to outputs
         if path_str.startswith("/static/outputs/"):
             filename = path_str.replace("/static/outputs/", "")
+            if filename.startswith("final/"):
+                filename = filename.replace("final/", "", 1)
             local_path = os.path.join(OUTPUTS_DIR, filename)
             if os.path.exists(local_path):
                 with open(local_path, "rb") as f:
@@ -1196,6 +1232,23 @@ async def merge_on_demand(payload: MergeRequest):
             brand_logo_path = resolve_local_asset_path(brand.logo_url)
             brand_logo_config = brand.logo_config
 
+        # Search for a matching task to fetch headline, subheadline, and offer_text
+        task_record = None
+        try:
+            filename_base = os.path.basename(path_str)
+            task_id = os.path.splitext(filename_base)[0]
+            task_doc = await db.tasks.find_one({"task_id": task_id})
+            task_record = doc_to_model(task_doc, Task) if task_doc else None
+        except Exception as query_err:
+            logger.warning(f"Could not find matching task for text overlay: {query_err}")
+
+        dealership_info = {
+            "name": dealership.name,
+            "phone": dealership.phone,
+            "address": dealership.address,
+            "website": dealership.website
+        } if dealership else None
+
         from services.image_merger import composite_dealership_template
         composite_buffer = await composite_dealership_template(
             raw_image_bytes=raw_image_bytes,
@@ -1203,7 +1256,13 @@ async def merge_on_demand(payload: MergeRequest):
             layout_metadata=layout_metadata,
             assets_dir=ASSETS_DIR,
             brand_logo_path=brand_logo_path,
-            brand_logo_config=brand_logo_config
+            brand_logo_config=brand_logo_config,
+            headline_text=task_record.headline if task_record else None,
+            subheadline_text=task_record.subheadline if task_record else None,
+            offer_text=task_record.offer_text if task_record else None,
+            dealership_info=dealership_info,
+            brand_name=brand.name if brand else None,
+            logo_record=logo_record
         )
         return StreamingResponse(
             composite_buffer,
@@ -1215,6 +1274,114 @@ async def merge_on_demand(payload: MergeRequest):
         raise HTTPException(status_code=500, detail="Image compositing failed.")
 
 # Temporary test-db endpoint removed as per cleanup instructions.
+
+@app.post("/api/templates/upload")
+async def upload_dealership_template(
+    dealership_code: str,
+    name: str,
+    aspect_ratio: str,
+    file: UploadFile = File(...)
+):
+    """
+    Onboard a client template image:
+    1. Saves file in assets/dealers/.
+    2. Runs template layout analyzer to detect transparent hero, solid footer, logo corners.
+    3. Registers layout parameters in MySQL templates table.
+    """
+    from database import db, doc_to_model, model_to_doc, serialize_doc, get_id_filter, Brand, Dealership, Template, Task, Festival
+    import anyio
+    import shutil
+    from services.template_analyzer import analyze_template_layout
+    
+    extension = os.path.splitext(file.filename)[1]
+    if extension.lower() not in (".png", ".psd"):
+         raise HTTPException(status_code=400, detail="Invalid template format. Only PNG or PSD files are allowed.")
+         
+    # Ensure dealers directory exists in ASSETS_DIR
+    dealers_dir = os.path.join(ASSETS_DIR, "dealers")
+    os.makedirs(dealers_dir, exist_ok=True)
+    
+    unique_filename = f"{dealership_code.lower()}_{uuid.uuid4().hex[:8]}{extension}"
+    dest_path = os.path.join(dealers_dir, unique_filename)
+    
+    try:
+        # Save file to disk
+        with open(dest_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+            
+        relative_url = f"assets/dealers/{unique_filename}"
+        
+        # Analyze template image using layout engine
+        coords = analyze_template_layout(dest_path)
+        
+        # Deactivate existing template for this dealership if any, keeping schema clean
+        await db.templates.update_many(
+            {"dealership_code": dealership_code, "status": "active"},
+            {"$set": {"status": "inactive"}}
+        )
+            
+        # Create template database entry
+        template_obj = Template(
+            name=name,
+            dealership_code=dealership_code,
+            template_url_light=relative_url,
+            template_url_dark=relative_url,
+            status="active",
+            aspect_ratio=aspect_ratio,
+            canvas_width=coords.get("canvas_width", 1080),
+            canvas_height=coords.get("canvas_height", 1350),
+            hero_x=coords.get("hero_x", 0),
+            hero_y=coords.get("hero_y", 0),
+            hero_width=coords.get("hero_width", 1080),
+            hero_height=coords.get("hero_height", 1350),
+            headline_x=coords.get("headline_x", int(1080 * 0.06)),
+            headline_y=coords.get("headline_y", int(1350 * 0.08)),
+            headline_width=coords.get("headline_width", int(1080 * 0.65)),
+            headline_height=coords.get("headline_height", int(1350 * 0.15)),
+            subheadline_x=coords.get("subheadline_x", int(1080 * 0.06)),
+            subheadline_y=coords.get("subheadline_y", int(1350 * 0.24)),
+            logo_x=coords.get("logo_x", int(1080 * 0.75)),
+            logo_y=coords.get("logo_y", int(1350 * 0.05)),
+            logo_width=coords.get("logo_width", int(1080 * 0.20)),
+            logo_height=coords.get("logo_height", int(1350 * 0.09)),
+            offer_x=coords.get("offer_x", int(1080 * 0.06)),
+            offer_y=coords.get("offer_y", int(1350 * 0.42)),
+            offer_width=coords.get("offer_width", int(1080 * 0.38)),
+            offer_height=coords.get("offer_height", int(1350 * 0.24)),
+            footer_x=coords.get("footer_x", 0),
+            footer_y=coords.get("footer_y", int(1350 * 0.85)),
+            footer_width=coords.get("footer_width", 1080),
+            footer_height=coords.get("footer_height", int(1350 * 0.15)),
+            overlay_png=relative_url
+        )
+        
+        doc = model_to_doc(template_obj)
+        res = await db.templates.insert_one(doc)
+        template_obj._id = str(res.inserted_id)
+        template_obj.id = str(res.inserted_id)
+            
+        return {
+            "success": True,
+            "message": "Template layout uploaded and analyzed successfully.",
+            "template": {
+                "id": template_obj.id,
+                "name": template_obj.name,
+                "dealership_code": template_obj.dealership_code,
+                "template_url": f"/{relative_url}",
+                "aspect_ratio": template_obj.aspect_ratio,
+                "canvas_width": template_obj.canvas_width,
+                "canvas_height": template_obj.canvas_height,
+                "hero": {"x": template_obj.hero_x, "y": template_obj.hero_y, "w": template_obj.hero_width, "h": template_obj.hero_height},
+                "headline": {"x": template_obj.headline_x, "y": template_obj.headline_y, "w": template_obj.headline_width, "h": template_obj.headline_height},
+                "subheadline": {"x": template_obj.subheadline_x, "y": template_obj.subheadline_y},
+                "logo": {"x": template_obj.logo_x, "y": template_obj.logo_y, "w": template_obj.logo_width, "h": template_obj.logo_height},
+                "offer": {"x": template_obj.offer_x, "y": template_obj.offer_y, "w": template_obj.offer_width, "h": template_obj.offer_height},
+                "footer": {"x": template_obj.footer_x, "y": template_obj.footer_y, "w": template_obj.footer_width, "h": template_obj.footer_height}
+            }
+        }
+    except Exception as e:
+        logger.error(f"Template upload & analysis failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {e}")
 
 if __name__ == "__main__":
     import uvicorn
